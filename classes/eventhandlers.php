@@ -102,6 +102,7 @@ class eventhandlers {
                 'instancetype'    => repo::INSTANCETYPE_COURSECONTEXT,
                 'trackingtype'    => $defaultfornewcourses,
                 'possiblechanges' => true,
+                'lockedtouserid'  => $event->userid,
         ]);
 
         $repo->create();
@@ -133,7 +134,7 @@ class eventhandlers {
 
         foreach ($reporecords as $reporecord) {
             $repo = new repo($reporecord->id);
-            $repo->queuecommitchangestask_from_event($event);
+            $repo->queuecommitchangestask_from_event($event, 0);
         }
     }
 }

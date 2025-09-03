@@ -119,6 +119,10 @@ class repo extends persistent {
                         'type'    => PARAM_TEXT,
                         'default' => '',
                 ],
+                'lockedtouserid' => [
+                        'type'    => PARAM_INT,
+                        'default' => 0,
+                ],
                 'trackingtype'    => [
                         'type'    => PARAM_INT,
                         'choices' => [
@@ -148,9 +152,12 @@ class repo extends persistent {
     /**
      * Record an event against the repository and queue a commit if tracking automatically.
      *
+     * When tracking manually, the first uncommitted change locks the repository to the user who made it.
+     *
      * @param base $event The event that caused the change.
+     * @param int|null $lockedtouserid User to lock the repository to, defaults to the user who triggered the event.
      */
-    public function queuecommitchangestask_from_event(base $event) {
+    public function queuecommitchangestask_from_event(base $event, ?int $lockedtouserid = null) {
         $messages = $this->get('pendinglogmessages');
         if (!empty($messages)) {
             $messages .= "\n";
@@ -158,6 +165,10 @@ class repo extends persistent {
 
         $messages .= $event->get_description();
         $this->set('pendinglogmessages', $messages);
+
+        if ($this->get('trackingtype') == self::TRACKINGTYPE_MANUAL && !$this->get('possiblechanges')) {
+            $this->set('lockedtouserid', $lockedtouserid ?? (int) $event->userid);
+        }
         $this->set('possiblechanges', true);
 
         $this->save();
@@ -201,6 +212,8 @@ class repo extends persistent {
         manager::queue_adhoc_task($task, true);
 
         $this->set('possiblechanges', false);
+        $this->set('lockedtouserid', 0);
+        $this->set('lockedtouserid', 0);
         $this->update();
     }
 
@@ -339,6 +352,7 @@ class repo extends persistent {
 
         $this->set('possiblechanges', false);
         $this->set('pendinglogmessages', '');
+        $this->set('lockedtouserid', 0);
 
         $this->update();
 
