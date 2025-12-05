@@ -261,7 +261,7 @@ class repo extends persistent {
 
         $repo = new GitRepository($this->getrepodirectory());
         $changeset = $repo->getDiff($compareto, $githash, '');
-        $changeset = implode("\n", $changeset);
+        $changeset = html_entity_decode(implode("\n", $changeset));
 
         return $changeset;
     }
