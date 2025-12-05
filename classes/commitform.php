@@ -28,7 +28,6 @@ namespace local_versioncontrol;
 require_once($CFG->libdir . '/formslib.php');
 
 class commitform extends \moodleform {
-
     /** @var string Persistent class name. */
     protected static $commitclass = 'local_versioncontrol\\commit';
 

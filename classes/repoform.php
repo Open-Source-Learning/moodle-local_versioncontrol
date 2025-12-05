@@ -28,7 +28,6 @@ namespace local_versioncontrol;
 use core\form\persistent;
 
 class repoform extends persistent {
-
     /** @var string Persistent class name. */
     protected static $persistentclass = 'local_versioncontrol\\repo';
 
@@ -41,8 +40,13 @@ class repoform extends persistent {
         $mform->addElement('hidden', 'instanceid');
         $mform->setType('instanceid', PARAM_INT);
 
-        $mform->addElement('select', 'trackingtype', get_string('trackingtype', 'local_versioncontrol'), repo::gettrackingtypes(),
-                ['required' => 'required']);
+        $mform->addElement(
+            'select',
+            'trackingtype',
+            get_string('trackingtype', 'local_versioncontrol'),
+            repo::gettrackingtypes(),
+            ['required' => 'required']
+        );
 
         $this->add_action_buttons();
     }

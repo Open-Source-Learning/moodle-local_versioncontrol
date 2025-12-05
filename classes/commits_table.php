@@ -55,11 +55,13 @@ class commits_table extends table_sql {
         $this->useridfield = 'usermodified';
 
         $usernamesql = \core_user\fields::for_name()->get_sql('u')->selects;
-        $this->set_sql("c.id, c.timecreated, c.usermodified, c.message $usernamesql",
-                '{local_versioncontrol_commit} c
+        $this->set_sql(
+            "c.id, c.timecreated, c.usermodified, c.message $usernamesql",
+            '{local_versioncontrol_commit} c
                 inner join {user} u on u.id = c.usermodified',
-                'repoid = :repoid',
-                ['repoid' => $filterparams['repoid']]);
+            'repoid = :repoid',
+            ['repoid' => $filterparams['repoid']]
+        );
     }
 
     public function col_time($commit) {

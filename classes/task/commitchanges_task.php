@@ -32,7 +32,6 @@ use local_versioncontrol\repo;
 defined('MOODLE_INTERNAL') || die();
 
 class commitchanges_task extends adhoc_task {
-
     /**
      * Run the task.
      */

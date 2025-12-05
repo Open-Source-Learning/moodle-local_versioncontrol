@@ -44,7 +44,6 @@ defined('MOODLE_INTERNAL') || die();
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class repo extends persistent {
-
     /**
      * Database table.
      */
@@ -146,8 +145,14 @@ class repo extends persistent {
 
         $context = context::instance_by_id($contextid);
 
-        $bc = new backup_controller($backuptype, $context->instanceid, backup::FORMAT_MOODLE,
-                backup::INTERACTIVE_NO, backup::MODE_GENERAL, get_admin()->id);
+        $bc = new backup_controller(
+            $backuptype,
+            $context->instanceid,
+            backup::FORMAT_MOODLE,
+            backup::INTERACTIVE_NO,
+            backup::MODE_GENERAL,
+            get_admin()->id
+        );
         $bc->get_plan()->get_setting('anonymize')->set_value(true);
         $bc->get_plan()->get_setting('filename')->set_value($tempfilename);
         $bc->get_plan()->get_setting('users')->set_value(false);

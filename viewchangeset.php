@@ -44,7 +44,7 @@ $PAGE->set_context($context);
 $PAGE->set_url($url);
 $PAGE->set_pagelayout('admin');
 if ($context->contextlevel == CONTEXT_MODULE) {
-    list($course, $cm) = get_course_and_cm_from_cmid($context->instanceid);
+    [$course, $cm] = get_course_and_cm_from_cmid($context->instanceid);
     $title = get_string('viewcommittoactivity', 'local_versioncontrol', $cm->get_formatted_name());
     $PAGE->set_cm($cm);
     $redirect = new moodle_url($cm->url);
@@ -66,8 +66,11 @@ if (optional_param('download', false, PARAM_BOOL)) {
 $PAGE->requires->js(new moodle_url('/local/versioncontrol/lib/diff2html.js'));
 $PAGE->requires->css(new moodle_url('https://cdn.jsdelivr.net/npm/diff2html/bundles/css/diff2html.min.css'));
 
-\local_versioncontrol\lib::js_call_amd_suppress_warning('local_versioncontrol/diffrenderer', 'init',
-        ['changeset' => $repo->getchangeset($commit, $comparetohead)]);
+\local_versioncontrol\lib::js_call_amd_suppress_warning(
+    'local_versioncontrol/diffrenderer',
+    'init',
+    ['changeset' => $repo->getchangeset($commit, $comparetohead)]
+);
 
 echo $OUTPUT->header();
 

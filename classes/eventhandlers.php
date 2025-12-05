@@ -102,8 +102,7 @@ class eventhandlers {
                 'instancetype'    => repo::INSTANCETYPE_COURSECONTEXT,
                 'trackingtype'    => $defaultfornewcourses,
                 'possiblechanges' => true,
-        ]
-        );
+        ]);
 
         $repo->create();
 

@@ -45,7 +45,7 @@ $PAGE->set_context($context);
 $PAGE->set_url($url);
 
 if ($context->contextlevel == CONTEXT_MODULE) {
-    list($course, $cm) = get_course_and_cm_from_cmid($context->instanceid);
+    [$course, $cm] = get_course_and_cm_from_cmid($context->instanceid);
     $title = get_string('commitforactivity', 'local_versioncontrol', $cm->get_formatted_name());
     $PAGE->set_cm($cm);
 } else if ($context->contextlevel == CONTEXT_COURSE) {

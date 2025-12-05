@@ -43,7 +43,7 @@ $PAGE->set_url($url);
 $PAGE->set_pagelayout('admin');
 
 if ($context->contextlevel == CONTEXT_MODULE) {
-    list($course, $cm) = get_course_and_cm_from_cmid($context->instanceid);
+    [$course, $cm] = get_course_and_cm_from_cmid($context->instanceid);
     $title = get_string('managerepoforactivity', 'local_versioncontrol', $cm->get_formatted_name());
     $PAGE->set_cm($cm);
     $redirect = new moodle_url($cm->url);
@@ -76,8 +76,10 @@ if ($form->handlepostback() || $form->is_cancelled()) {
 }
 
 if ($repo->get('id')) {
-    $table = new commits_table(['repoid' => $repo->get('id')],
-            optional_param('tsort', 'id', PARAM_ALPHA));
+    $table = new commits_table(
+        ['repoid' => $repo->get('id')],
+        optional_param('tsort', 'id', PARAM_ALPHA)
+    );
     $table->define_baseurl($url);
 }
 
