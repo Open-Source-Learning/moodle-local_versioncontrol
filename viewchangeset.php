@@ -70,6 +70,9 @@ $PAGE->requires->css(new moodle_url('https://cdn.jsdelivr.net/npm/diff2html/bund
         ['changeset' => $repo->getchangeset($commit, $comparetohead)]);
 
 echo $OUTPUT->header();
+
+echo $PAGE->get_renderer('core')->render_from_template('local_versioncontrol/key', []);
+
 echo html_writer::div('', 'myDiffElement', ['id' => 'myDiffElement']);
 
 echo $OUTPUT->footer();

@@ -1,0 +1,16 @@
+.local_versioncontrol_key .d2h-code-line {
+    padding: 0!important;
+    display: inline;
+}
+.local_versioncontrol_key .d2h-code-line del,
+.local_versioncontrol_key .d2h-code-line ins {
+    display: inline;
+}
+.local_versioncontrol_key_elem {
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+    padding-top: 0.25em;
+    padding-bottom: 0.25em;
+    border: 0;
+    border-radius: 0!important;
+}

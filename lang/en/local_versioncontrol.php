@@ -23,8 +23,11 @@
  * @copyright 2021, Andrew Hancox
  */
 
+$string['addedline'] = 'Added line';
 $string['autoenableforactivitytype'] = 'Default version control setting for new activities';
 $string['autoenablefornewcourses'] = 'Default version control setting for new courses';
+$string['changednew'] = 'Changed (new)';
+$string['changedoriginal'] = 'Changed (original)';
 $string['changesdetectedactivity'] = 'You have made changes to this activity which have not been committed to version control';
 $string['changesdetectedcourse'] = 'You have made changes to this course which have not been committed to version control';
 $string['commitforactivity'] = 'Commit changes to activity: {$a}';
@@ -32,6 +35,7 @@ $string['commitforcourse'] = 'Commit changes to course: {$a}';
 $string['commitsuccess'] = 'Changes successfully committed';
 $string['comparetohead'] = 'Compare to current version';
 $string['download'] = 'Download';
+$string['key'] = 'Key:';
 $string['makecommit'] = 'Commit to version control';
 $string['makecommitdetectedchanges'] = 'Commit detected changes to version control';
 $string['makecommitnodetectedchanges'] = 'Commit to version control (no changes detected)';
@@ -42,6 +46,7 @@ $string['message'] = 'Commit message (description of changes)';
 $string['messagecol'] = 'Commit message';
 $string['nochanges'] = 'No changes were found to commit';
 $string['pluginname'] = 'Version control';
+$string['removedline'] = 'Removed line';
 $string['time'] = 'Time';
 $string['trackingtype'] = 'Tracking type';
 $string['trackingtype_10'] = 'None';
