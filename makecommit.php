@@ -72,6 +72,8 @@ if ($form->is_cancelled()) {
     } else {
         redirect($redirect, get_string('commitsuccess', 'local_versioncontrol'), 0, notification::NOTIFY_SUCCESS);
     }
+} else {
+    $form->set_data(['message' => $repo->get('pendinglogmessages')]);
 }
 
 echo $OUTPUT->header();

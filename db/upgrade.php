@@ -63,5 +63,17 @@ function xmldb_local_versioncontrol_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2021020405, 'local', 'versioncontrol');
     }
 
+    if ($oldversion < 2025120800) {
+        $table = new xmldb_table('local_versioncontrol_repo');
+
+        $field = new xmldb_field('pendinglogmessages', XMLDB_TYPE_TEXT);
+
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        upgrade_plugin_savepoint(true, 2025120800, 'local', 'versioncontrol');
+    }
+
     return true;
 }

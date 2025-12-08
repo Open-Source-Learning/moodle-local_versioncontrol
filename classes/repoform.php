@@ -64,6 +64,7 @@ class repoform extends persistent {
         if (empty($persistent->get('id'))) {
             $persistent = new repo();
             $persistent->from_record($datacleaned);
+            $persistent->set('pendinglogmessages', get_string('initialcommit', 'local_versioncontrol'));
             $persistent->create();
         } else {
             $persistent->from_record($datacleaned);

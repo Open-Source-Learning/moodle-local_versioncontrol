@@ -28,7 +28,7 @@ Feature: In a book, create chapters and sub chapters
     And I log in as "teacher1"
     And I am on "Course 1" course homepage with editing mode on
 
-  Scenario: Create chapters and sub chapters and navigate between them
+  Scenario: Manually track changes to books and chapters
     Given I am on the "Test book" "book activity" page
     And I click on "Add new chapter after \"Dummy first chapter\"" "link" in the "Table of contents" "block"
     And I set the following fields to these values:

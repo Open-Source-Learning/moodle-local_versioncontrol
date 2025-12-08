@@ -28,6 +28,7 @@ namespace local_versioncontrol;
 use backup;
 use backup_controller;
 use context;
+use core\event\base;
 use core\persistent;
 use core_user;
 use Cz\Git\GitRepository;
@@ -90,6 +91,10 @@ class repo extends persistent {
                         'type'    => PARAM_BOOL,
                         'default' => 0,
                 ],
+                'pendinglogmessages' => [
+                        'type'    => PARAM_TEXT,
+                        'default' => '',
+                ],
                 'trackingtype'    => [
                         'type'    => PARAM_INT,
                         'choices' => [self::TRACKINGTYPE_NONE, self::TRACKINGTYPE_MANUAL, self::TRACKINGTYPE_AUTOMATIC],
@@ -106,24 +111,37 @@ class repo extends persistent {
         return "$CFG->dataroot/local_versioncontrol/$instancetype/$contextid/";
     }
 
+    public function queuecommitchangestask_from_event(base $event) {
+        $messages = $this->get('pendinglogmessages');
+        if (!empty($messages)) {
+            $messages .= "\n";
+        }
+
+        $messages .= $event->get_description();
+        $this->set('pendinglogmessages', $messages);
+        $this->set('possiblechanges', true);
+
+        $this->save();
+
+        if ($this->get('trackingtype') == repo::TRACKINGTYPE_AUTOMATIC) {
+            $this->queuecommitchangestask($event->userid, $event->timecreated);
+        }
+    }
+
     public function queuecommitchangestask($userid, $timecreated, $message = null) {
         $task = new commitchanges_task();
         $task->set_custom_data(['repoid'        => $this->get('id'),
                                 'userid'        => $userid,
                                 'committime'    => $timecreated,
                                 'commitmessage' => $message, ]);
-        manager::queue_adhoc_task($task);
+        manager::queue_adhoc_task($task, true);
 
         $this->set('possiblechanges', false);
         $this->update();
     }
 
-    public function commitchanges($userid, $timecreated, $message = null) {
+    public function commitchanges($userid, $timecreated, $usermessage = '') {
         global $CFG, $DB;
-
-        if (!isset($message)) {
-            $message = $timecreated;
-        }
 
         require_once($CFG->dirroot . '/backup/util/includes/backup_includes.php');
         require_once($CFG->dirroot . '/local/versioncontrol/lib/IGit.php');
@@ -212,6 +230,15 @@ class repo extends persistent {
             return false;
         }
 
+        if (empty($usermessage)) {
+            $message = $this->get('pendinglogmessages');
+        } else {
+            $message = $usermessage;
+        }
+        if (empty($message)) {
+            $message = get_string('nocommitmessage', 'local_versioncontrol');
+        }
+
         $user = core_user::get_user($userid);
         $fullname = fullname($user);
         $author = "$fullname <$user->email>";
@@ -226,6 +253,8 @@ class repo extends persistent {
         $DB->update_record(commit::TABLE, (object)['id' => $changeset->get('id'), 'usermodified' => $userid]);
 
         $this->set('possiblechanges', false);
+        $this->set('pendinglogmessages', '');
+
         $this->update();
 
         return $changeset;

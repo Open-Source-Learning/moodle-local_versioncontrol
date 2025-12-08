@@ -32,7 +32,6 @@ use core\event\course_module_updated;
 use core\event\question_base;
 
 class eventhandlers {
-    static $repodebouncer = [];
 
     /**
      * @param course_module_updated $event
@@ -62,18 +61,7 @@ class eventhandlers {
         }
 
         foreach ($repos as $repo) {
-            if (isset(self::$repodebouncer[$repo->get('id')])) {
-                continue;
-            }
-
-            if ($repo->get('trackingtype') == repo::TRACKINGTYPE_AUTOMATIC) {
-                $repo->queuecommitchangestask($event->userid, $event->timecreated);
-            } else if ($repo->get('trackingtype') == repo::TRACKINGTYPE_MANUAL && !$repo->get('possiblechanges')) {
-                $repo->set('possiblechanges', true);
-                $repo->save();
-            }
-
-            self::$repodebouncer[$repo->get('id')] = $repo->get('id');
+            $repo->queuecommitchangestask_from_event($event);
         }
 
         lib::showwarnings();
@@ -107,7 +95,7 @@ class eventhandlers {
         $repo->create();
 
         if ($defaultfornewcourses == repo::TRACKINGTYPE_AUTOMATIC) {
-            $repo->queuecommitchangestask($event->userid, time());
+            $repo->queuecommitchangestask_from_event($event);
         }
     }
 
@@ -128,13 +116,7 @@ class eventhandlers {
 
         foreach ($reporecords as $reporecord) {
             $repo = new repo($reporecord->id);
-
-            if ($repo->get('trackingtype') == repo::TRACKINGTYPE_AUTOMATIC) {
-                $repo->queuecommitchangestask($event->userid, $event->timecreated);
-            } else if ($repo->get('trackingtype') == repo::TRACKINGTYPE_MANUAL && !$repo->get('possiblechanges')) {
-                $repo->set('possiblechanges', true);
-                $repo->save();
-            }
+            $repo->queuecommitchangestask_from_event($event);
         }
     }
 }

@@ -64,6 +64,10 @@ class commits_table extends table_sql {
         );
     }
 
+    public function col_message($commit) {
+        return text_to_html($commit->message);
+    }
+
     public function col_time($commit) {
         if (empty($commit->timecreated)) {
             return '';
