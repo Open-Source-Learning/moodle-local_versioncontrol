@@ -54,6 +54,7 @@ $string['trackingtype'] = 'Tracking type';
 $string['trackingtype_10'] = 'None';
 $string['trackingtype_20'] = 'Manual';
 $string['trackingtype_30'] = 'Automatic';
+$string['trackingtype_40'] = 'Automatic every midnight';
 $string['versioncontrol:manage'] = 'Manage version control';
 $string['versioncontrolettings'] = 'Settings';
 $string['viewcommittoactivity'] = 'View change to activity: {$a}';

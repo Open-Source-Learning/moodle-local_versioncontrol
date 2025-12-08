@@ -94,7 +94,7 @@ class eventhandlers {
 
         $repo->create();
 
-        if ($defaultfornewcourses == repo::TRACKINGTYPE_AUTOMATIC) {
+        if (in_array($defaultfornewcourses, [repo::TRACKINGTYPE_AUTOMATIC, repo::TRACKINGTYPE_AUTOMATIC_NIGHTLY])) {
             $repo->queuecommitchangestask_from_event($event);
         }
     }

@@ -86,4 +86,40 @@ final class basics_test extends \advanced_testcase {
         $firstcommit = array_shift($commits);
         $secondcommit = array_shift($commits);
     }
+
+    public function test_automaticnightly_change_tracking(): void {
+        global $USER, $DB;
+
+        $course = $this->getDataGenerator()->create_course();
+        $book = $this->getDataGenerator()->create_module('book', array('course' => $course->id));
+        $bookgenerator = $this->getDataGenerator()->get_plugin_generator('mod_book');
+        $context = \context_module::instance($book->cmid);
+
+
+        $chapter = $bookgenerator->create_chapter(array('bookid' => $book->id));
+        \mod_book\event\chapter_created::create_from_chapter($book, $context, $chapter)->trigger();
+
+
+        $persistent = new repo();
+        $persistent->from_record((object)[
+            'instancetype' => repo::INSTANCETYPE_COURSEMODULECONTEXT,
+            'instanceid' => $context->id,
+            'trackingtype' => repo::TRACKINGTYPE_AUTOMATIC_NIGHTLY,
+        ]);
+        $persistent->create();
+        $persistent->queuecommitchangestask($USER->id, time(), get_string('initialcommit', 'local_versioncontrol'));
+
+        $this->run_all_adhoc_tasks();
+
+        $chapter2 = $bookgenerator->create_chapter(array('bookid' => $book->id));
+        \mod_book\event\chapter_created::create_from_chapter($book, $context, $chapter2)->trigger();
+        \mod_book\event\chapter_updated::create_from_chapter($book, $context, $chapter)->trigger();
+
+        $this->run_all_adhoc_tasks();
+
+        $this->assertCount(1, commit::get_records());
+
+        $tasks = $DB->get_records('task_adhoc', []);
+        $this->assertCount(1, $tasks);
+    }
 }

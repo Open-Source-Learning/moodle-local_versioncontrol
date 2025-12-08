@@ -56,12 +56,14 @@ class repo extends persistent {
     const TRACKINGTYPE_NONE = 10;
     const TRACKINGTYPE_MANUAL = 20;
     const TRACKINGTYPE_AUTOMATIC = 30;
+    const TRACKINGTYPE_AUTOMATIC_NIGHTLY = 40;
 
     public static function gettrackingtypes() {
         return [
                 self::TRACKINGTYPE_NONE      => get_string("trackingtype_" . self::TRACKINGTYPE_NONE, 'local_versioncontrol'),
                 self::TRACKINGTYPE_MANUAL    => get_string("trackingtype_" . self::TRACKINGTYPE_MANUAL, 'local_versioncontrol'),
                 self::TRACKINGTYPE_AUTOMATIC => get_string("trackingtype_" . self::TRACKINGTYPE_AUTOMATIC, 'local_versioncontrol'),
+                self::TRACKINGTYPE_AUTOMATIC_NIGHTLY => get_string("trackingtype_" . self::TRACKINGTYPE_AUTOMATIC_NIGHTLY, 'local_versioncontrol'),
         ];
     }
 
@@ -70,6 +72,7 @@ class repo extends persistent {
                 'none'   => self::TRACKINGTYPE_NONE,
                 'manual' => self::TRACKINGTYPE_MANUAL,
                 'auto'   => self::TRACKINGTYPE_AUTOMATIC,
+                'autonightly'   => self::TRACKINGTYPE_AUTOMATIC_NIGHTLY,
         ];
     }
 
@@ -97,7 +100,12 @@ class repo extends persistent {
                 ],
                 'trackingtype'    => [
                         'type'    => PARAM_INT,
-                        'choices' => [self::TRACKINGTYPE_NONE, self::TRACKINGTYPE_MANUAL, self::TRACKINGTYPE_AUTOMATIC],
+                        'choices' => [
+                            self::TRACKINGTYPE_NONE,
+                            self::TRACKINGTYPE_MANUAL,
+                            self::TRACKINGTYPE_AUTOMATIC,
+                            self::TRACKINGTYPE_AUTOMATIC_NIGHTLY
+                        ],
                         'default' => self::TRACKINGTYPE_NONE,
                 ],
         ];
@@ -123,7 +131,7 @@ class repo extends persistent {
 
         $this->save();
 
-        if ($this->get('trackingtype') == repo::TRACKINGTYPE_AUTOMATIC) {
+        if (in_array($this->get('trackingtype'), [repo::TRACKINGTYPE_AUTOMATIC, repo::TRACKINGTYPE_AUTOMATIC_NIGHTLY])) {
             $this->queuecommitchangestask($event->userid, $event->timecreated);
         }
     }
@@ -134,6 +142,15 @@ class repo extends persistent {
                                 'userid'        => $userid,
                                 'committime'    => $timecreated,
                                 'commitmessage' => $message, ]);
+
+        if (
+            commit::count_records(['repoid' => $this->get('id')])
+            &&
+            $this->get('trackingtype') == repo::TRACKINGTYPE_AUTOMATIC_NIGHTLY
+        ) {
+            $task->set_next_run_time(usergetmidnight($timecreated + DAYSECS));
+        }
+
         manager::queue_adhoc_task($task, true);
 
         $this->set('possiblechanges', false);

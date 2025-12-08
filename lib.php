@@ -98,7 +98,7 @@ function local_versioncontrol_coursemodule_edit_post_actions($data, $course) {
         $repo->create();
     }
 
-    if ($repo->get('trackingtype') == repo::TRACKINGTYPE_AUTOMATIC) {
+    if (in_array($repo->get('trackingtype'), [repo::TRACKINGTYPE_AUTOMATIC, repo::TRACKINGTYPE_AUTOMATIC_NIGHTLY])) {
         $repo->queuecommitchangestask($USER->id, time());
     } else if ($repo->get('trackingtype') == repo::TRACKINGTYPE_MANUAL) {
         $repo->set('possiblechanges', true);

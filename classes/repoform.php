@@ -71,7 +71,7 @@ class repoform extends persistent {
             $persistent->update();
         }
 
-        if ($persistent->get('trackingtype') == repo::TRACKINGTYPE_AUTOMATIC) {
+        if (in_array($persistent->get('trackingtype'), [repo::TRACKINGTYPE_AUTOMATIC, repo::TRACKINGTYPE_AUTOMATIC_NIGHTLY])) {
             $persistent->queuecommitchangestask($USER->id, time());
         } else if ($persistent->get('trackingtype') == repo::TRACKINGTYPE_MANUAL) {
             $persistent->set('possiblechanges', true);
