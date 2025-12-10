@@ -256,10 +256,18 @@ class repo extends persistent {
             $message = get_string('nocommitmessage', 'local_versioncontrol');
         }
 
+        $lines = explode("\n", $message);
+        if (count($lines) > 10) {
+            $commitmessage = implode("\n", array_slice($lines, 0, 10));
+            $commitmessage .= "\n...";
+        } else {
+            $commitmessage = $message;
+        }
+
         $user = core_user::get_user($userid);
         $fullname = fullname($user);
         $author = "$fullname <$user->email>";
-        $githash = $repo->addAllChanges()->commit($message, ['--author' => $author])->getLastCommitId();
+        $githash = $repo->addAllChanges()->commit($commitmessage, ['--author' => $author])->getLastCommitId();
 
         $changeset = new commit();
         $changeset->set('githash', $githash);
