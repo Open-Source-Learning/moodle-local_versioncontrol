@@ -17,7 +17,7 @@
 /**
  * Unit tests for (some of) mod/book/lib.php.
  *
- * @package    mod_book
+ * @package    local_versioncontrol
  * @category   phpunit
  * @copyright  2015 Juan Leyva <juan@moodle.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -42,7 +42,6 @@ require_once($CFG->dirroot . '/mod/book/lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class basics_test extends \advanced_testcase {
-
     public function setUp(): void {
         parent::setUp();
         $this->resetAfterTest();
@@ -53,14 +52,12 @@ final class basics_test extends \advanced_testcase {
         global $USER;
 
         $course = $this->getDataGenerator()->create_course();
-        $book = $this->getDataGenerator()->create_module('book', array('course' => $course->id));
+        $book = $this->getDataGenerator()->create_module('book', ['course' => $course->id]);
         $bookgenerator = $this->getDataGenerator()->get_plugin_generator('mod_book');
         $context = \context_module::instance($book->cmid);
 
-
-        $chapter = $bookgenerator->create_chapter(array('bookid' => $book->id));
+        $chapter = $bookgenerator->create_chapter(['bookid' => $book->id]);
         \mod_book\event\chapter_created::create_from_chapter($book, $context, $chapter)->trigger();
-
 
         $persistent = new repo();
         $persistent->from_record((object)[
@@ -73,7 +70,7 @@ final class basics_test extends \advanced_testcase {
 
         $this->run_all_adhoc_tasks();
 
-        $chapter2 = $bookgenerator->create_chapter(array('bookid' => $book->id));
+        $chapter2 = $bookgenerator->create_chapter(['bookid' => $book->id]);
         \mod_book\event\chapter_created::create_from_chapter($book, $context, $chapter2)->trigger();
         \mod_book\event\chapter_updated::create_from_chapter($book, $context, $chapter)->trigger();
 
@@ -91,14 +88,12 @@ final class basics_test extends \advanced_testcase {
         global $USER, $DB;
 
         $course = $this->getDataGenerator()->create_course();
-        $book = $this->getDataGenerator()->create_module('book', array('course' => $course->id));
+        $book = $this->getDataGenerator()->create_module('book', ['course' => $course->id]);
         $bookgenerator = $this->getDataGenerator()->get_plugin_generator('mod_book');
         $context = \context_module::instance($book->cmid);
 
-
-        $chapter = $bookgenerator->create_chapter(array('bookid' => $book->id));
+        $chapter = $bookgenerator->create_chapter(['bookid' => $book->id]);
         \mod_book\event\chapter_created::create_from_chapter($book, $context, $chapter)->trigger();
-
 
         $persistent = new repo();
         $persistent->from_record((object)[
@@ -111,7 +106,7 @@ final class basics_test extends \advanced_testcase {
 
         $this->run_all_adhoc_tasks();
 
-        $chapter2 = $bookgenerator->create_chapter(array('bookid' => $book->id));
+        $chapter2 = $bookgenerator->create_chapter(['bookid' => $book->id]);
         \mod_book\event\chapter_created::create_from_chapter($book, $context, $chapter2)->trigger();
         \mod_book\event\chapter_updated::create_from_chapter($book, $context, $chapter)->trigger();
 

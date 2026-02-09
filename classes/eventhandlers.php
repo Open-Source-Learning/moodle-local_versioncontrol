@@ -32,7 +32,6 @@ use core\event\course_module_updated;
 use core\event\question_base;
 
 class eventhandlers {
-
     /**
      * @param course_module_updated $event
      */

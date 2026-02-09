@@ -104,7 +104,7 @@ class repo extends persistent {
                             self::TRACKINGTYPE_NONE,
                             self::TRACKINGTYPE_MANUAL,
                             self::TRACKINGTYPE_AUTOMATIC,
-                            self::TRACKINGTYPE_AUTOMATIC_NIGHTLY
+                            self::TRACKINGTYPE_AUTOMATIC_NIGHTLY,
                         ],
                         'default' => self::TRACKINGTYPE_NONE,
                 ],
@@ -131,7 +131,7 @@ class repo extends persistent {
 
         $this->save();
 
-        if (in_array($this->get('trackingtype'), [repo::TRACKINGTYPE_AUTOMATIC, repo::TRACKINGTYPE_AUTOMATIC_NIGHTLY])) {
+        if (in_array($this->get('trackingtype'), [self::TRACKINGTYPE_AUTOMATIC, self::TRACKINGTYPE_AUTOMATIC_NIGHTLY])) {
             $this->queuecommitchangestask($event->userid, $event->timecreated);
         }
     }
@@ -146,7 +146,7 @@ class repo extends persistent {
         if (
             commit::count_records(['repoid' => $this->get('id')])
             &&
-            $this->get('trackingtype') == repo::TRACKINGTYPE_AUTOMATIC_NIGHTLY
+            $this->get('trackingtype') == self::TRACKINGTYPE_AUTOMATIC_NIGHTLY
         ) {
             $task->set_next_run_time(usergetmidnight($timecreated + DAYSECS));
         }
