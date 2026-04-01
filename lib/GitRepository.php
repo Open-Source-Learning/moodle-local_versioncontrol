@@ -502,9 +502,9 @@ class GitRepository implements IGit {
                 ->end();
     }
 
-    public function archive($commit) {
+    public function archive($commit, $tempfile) {
         $this->begin()
-                ->run('git archive --format=tar.gz ', $commit)
+                ->run("git archive --format=tar.gz > $tempfile", $commit)
                 ->end();
         return implode("\n", $this->lastrunoutput);
     }

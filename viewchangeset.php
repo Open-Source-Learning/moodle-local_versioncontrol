@@ -58,8 +58,10 @@ $PAGE->set_title($title);
 $PAGE->set_heading($title);
 
 if (optional_param('download', false, PARAM_BOOL)) {
-    header('Content-Disposition: attachment; filename="' . $cm->id . '_' . $commit->get('githash') . '.mbz"');
-    echo $repo->archive($commit);
+    $tempdir = make_request_directory();
+    $tempfile = $tempdir.'/plugin.zip';
+    $repo->archive($commit, $tempfile);
+    send_file($tempfile, $cm->id . '_' . $commit->get('githash') . '.mbz');
     die();
 }
 

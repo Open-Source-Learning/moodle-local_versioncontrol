@@ -285,14 +285,14 @@ class repo extends persistent {
         return $changeset;
     }
 
-    public function archive(commit $commit) {
+    public function archive(commit $commit, string $tempfile) {
         global $CFG;
 
         require_once($CFG->dirroot . '/local/versioncontrol/lib/IGit.php');
         require_once($CFG->dirroot . '/local/versioncontrol/lib/GitRepository.php');
 
         $repo = new GitRepository($this->getrepodirectory());
-        return $repo->archive($commit->get('githash'));
+        return $repo->archive($commit->get('githash'), $tempfile);
     }
 
     public function getchangeset(commit $commit, $comparetohead) {
