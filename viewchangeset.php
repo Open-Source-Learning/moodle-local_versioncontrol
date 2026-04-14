@@ -59,7 +59,7 @@ $PAGE->set_heading($title);
 
 if (optional_param('download', false, PARAM_BOOL)) {
     $tempdir = make_request_directory();
-    $tempfile = $tempdir.'/plugin.zip';
+    $tempfile = $tempdir . '/plugin.zip';
     $repo->archive($commit, $tempfile);
     send_file($tempfile, $cm->id . '_' . $commit->get('githash') . '.mbz');
     die();
