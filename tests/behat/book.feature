@@ -6,18 +6,18 @@ Feature: In a book, create chapters and sub chapters
 
   Background:
     Given the following "users" exist:
-      | username | firstname | lastname | email |
-      | teacher1 | Teacher | 1 | teacher1@example.com |
-      | student1 | Student | 1 | student1@example.com |
+      | username | firstname | lastname | email                |
+      | teacher1 | Teacher   | 1        | teacher1@example.com |
+      | student1 | Student   | 1        | student1@example.com |
     And the following "course" exists:
       | fullname    | Course 1 |
       | shortname   | C1       |
       | format      | topics   |
       | numsections | 1        |
     And the following "course enrolments" exist:
-      | user | course | role |
-      | teacher1 | C1 | editingteacher |
-      | student1 | C1 | student        |
+      | user     | course | role           |
+      | teacher1 | C1     | editingteacher |
+      | student1 | C1     | student        |
     And the following "activities" exist:
       | activity | name      | course | section |
       | book     | Test book | C1     | 1       |
@@ -32,8 +32,8 @@ Feature: In a book, create chapters and sub chapters
     Given I am on the "Test book" "book activity" page
     And I click on "Add new chapter after \"Dummy first chapter\"" "link" in the "Table of contents" "block"
     And I set the following fields to these values:
-      | Chapter title | Dummy second chapter |
-      | Content | The path is the second part |
+      | Chapter title | Dummy second chapter        |
+      | Content       | The path is the second part |
     And I press "Save changes"
     Then I should not see "You have made changes to this activity which have not been committed to version control"
 
@@ -63,8 +63,8 @@ Feature: In a book, create chapters and sub chapters
     And I turn editing mode on
     And I click on "Add new chapter after \"Dummy second chapter\"" "link" in the "Table of contents" "block"
     And I set the following fields to these values:
-      | Chapter title | Dummy third chapter |
-      | Content | The path is the third part |
+      | Chapter title | Dummy third chapter        |
+      | Content       | The path is the third part |
     And I press "Save changes"
     Then I should see "You have made changes to this activity which have not been committed to version control"
 

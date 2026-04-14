@@ -1,4 +1,4 @@
-@mod @mod_quiz
+@local @opensourcelearning @local_versioncontrol @mod @mod_quiz
 Feature: Attempt a quiz
   As a student
   In order to demonstrate what I know
@@ -33,7 +33,7 @@ Feature: Attempt a quiz
       | TF1      | 1    |         |
       | TF2      | 1    | 3.0     |
 
-  @javascript @oslwip1547
+  @javascript
   Scenario: Attempt a quiz with a single unnamed section, review and re-attempt
     Given I log in as "admin"
     And I am on the "Quiz 1" "quiz activity" page
