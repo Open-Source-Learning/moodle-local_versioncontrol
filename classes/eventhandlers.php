@@ -59,6 +59,10 @@ class eventhandlers {
             $repos[] = $courserepo;
         }
 
+        if (empty($repos)) {
+            return;
+        }
+
         foreach ($repos as $repo) {
             $repo->queuecommitchangestask_from_event($event);
         }

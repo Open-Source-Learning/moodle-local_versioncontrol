@@ -82,10 +82,9 @@ function local_versioncontrol_coursemodule_edit_post_actions($data, $course) {
             'instanceid'   => $context->id
     ]);
 
-    if ($repo) {
-        $repo->set('trackingtype', $data->local_versioncontrol_trackingtype);
-        $repo->update();
-    } else {
+    if (empty($repo) && $data->local_versioncontrol_trackingtype == repo::TRACKINGTYPE_NONE) {
+       return $data;
+    } else if (empty($repo)) {
         $repo = new repo();
         $repo->set('trackingtype', $data->local_versioncontrol_trackingtype);
         $repo->set('instancetype', repo::INSTANCETYPE_COURSEMODULECONTEXT);
@@ -96,6 +95,9 @@ function local_versioncontrol_coursemodule_edit_post_actions($data, $course) {
         }
 
         $repo->create();
+    } else {
+        $repo->set('trackingtype', $data->local_versioncontrol_trackingtype);
+        $repo->update();
     }
 
     if (in_array($repo->get('trackingtype'), [repo::TRACKINGTYPE_AUTOMATIC, repo::TRACKINGTYPE_AUTOMATIC_NIGHTLY])) {

@@ -75,5 +75,17 @@ function xmldb_local_versioncontrol_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2025120800, 'local', 'versioncontrol');
     }
 
+    if ($oldversion < 2026042800) {
+        $DB->execute("delete
+                                    from {local_versioncontrol_repo} lvr
+                                    where
+                                        trackingtype = 10
+                                    and
+                                        (select count(id) from {local_versioncontrol_commit} where repoid = lvr.id) = 0
+                                        ");
+
+        upgrade_plugin_savepoint(true, 2026042800, 'local', 'versioncontrol');
+    }
+
     return true;
 }
