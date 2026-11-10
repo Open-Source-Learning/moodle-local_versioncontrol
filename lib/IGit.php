@@ -155,7 +155,7 @@ interface IGit {
      * @return self
      * @throws GitException
      */
-    function pull($remote = null, array $params = null);
+    function pull($remote = null, ?array $params = null);
 
     /**
      * Push changes to a remote
@@ -165,7 +165,7 @@ interface IGit {
      * @return self
      * @throws GitException
      */
-    function push($remote = null, array $params = null);
+    function push($remote = null, ?array $params = null);
 
     /**
      * Run fetch command to get latest branches
@@ -175,7 +175,7 @@ interface IGit {
      * @return self
      * @throws GitException
      */
-    function fetch($remote = null, array $params = null);
+    function fetch($remote = null, ?array $params = null);
 
     /**
      * Adds new remote repository
@@ -185,7 +185,7 @@ interface IGit {
      * @param array|NULL
      * @return self
      */
-    function addRemote($name, $url, array $params = null);
+    function addRemote($name, $url, ?array $params = null);
 
     /**
      * Renames remote repository
@@ -212,7 +212,7 @@ interface IGit {
      * @param array|NULL
      * @return self
      */
-    function setRemoteUrl($name, $url, array $params = null);
+    function setRemoteUrl($name, $url, ?array $params = null);
 
     /**
      * Init repo in directory
@@ -222,7 +222,7 @@ interface IGit {
      * @return self
      * @throws GitException
      */
-    static function init($directory, array $params = null);
+    static function init($directory, ?array $params = null);
 
     /**
      * Clones GIT repository from $url into $directory

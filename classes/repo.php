@@ -176,17 +176,26 @@ class repo extends persistent {
      */
     public function queuecommitchangestask($userid, $timecreated, $message = null) {
         $task = new commitchanges_task();
-        $task->set_custom_data(['repoid'        => $this->get('id'),
-                                'userid'        => $userid,
-                                'committime'    => $timecreated,
-                                'commitmessage' => $message, ]);
 
+        $nextruntime = null;
         if (
             commit::count_records(['repoid' => $this->get('id')])
             &&
             $this->get('trackingtype') == self::TRACKINGTYPE_AUTOMATIC_NIGHTLY
         ) {
-            $task->set_next_run_time(usergetmidnight($timecreated + DAYSECS));
+            // Use the scheduled time so that every change made today queues an identical task,
+            // which queue_adhoc_task then deduplicates.
+            $nextruntime = usergetmidnight($timecreated + DAYSECS);
+            $timecreated = $nextruntime;
+        }
+
+        $task->set_custom_data(['repoid'        => $this->get('id'),
+                                'userid'        => $userid,
+                                'committime'    => $timecreated,
+                                'commitmessage' => $message, ]);
+
+        if ($nextruntime) {
+            $task->set_next_run_time($nextruntime);
         }
 
         manager::queue_adhoc_task($task, true);

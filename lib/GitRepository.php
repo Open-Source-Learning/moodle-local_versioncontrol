@@ -414,7 +414,7 @@ class GitRepository implements IGit {
      * @return self
      * @throws GitException
      */
-    public function pull($remote = null, array $params = null) {
+    public function pull($remote = null, ?array $params = null) {
         if (!is_array($params)) {
             $params = array();
         }
@@ -432,7 +432,7 @@ class GitRepository implements IGit {
      * @return self
      * @throws GitException
      */
-    public function push($remote = null, array $params = null) {
+    public function push($remote = null, ?array $params = null) {
         if (!is_array($params)) {
             $params = array();
         }
@@ -450,7 +450,7 @@ class GitRepository implements IGit {
      * @return self
      * @throws GitException
      */
-    public function fetch($remote = null, array $params = null) {
+    public function fetch($remote = null, ?array $params = null) {
         if (!is_array($params)) {
             $params = array();
         }
@@ -469,7 +469,7 @@ class GitRepository implements IGit {
      * @return self
      * @throws GitException
      */
-    public function addRemote($name, $url, array $params = null) {
+    public function addRemote($name, $url, ?array $params = null) {
         return $this->begin()
                 ->run('git remote add', $params, $name, $url)
                 ->end();
@@ -518,7 +518,7 @@ class GitRepository implements IGit {
      * @return self
      * @throws GitException
      */
-    public function setRemoteUrl($name, $url, array $params = null) {
+    public function setRemoteUrl($name, $url, ?array $params = null) {
         return $this->begin()
                 ->run('git remote set-url', $params, $name, $url)
                 ->end();
@@ -673,7 +673,7 @@ class GitRepository implements IGit {
      * @return self
      * @throws GitException
      */
-    public static function init($directory, array $params = null) {
+    public static function init($directory, ?array $params = null) {
         if (is_dir("$directory/.git")) {
             throw new GitException("Repo already exists in $directory.");
         }
@@ -710,7 +710,7 @@ class GitRepository implements IGit {
      * @return self
      * @throws GitException
      */
-    public static function cloneRepository($url, $directory = null, array $params = null) {
+    public static function cloneRepository($url, $directory = null, ?array $params = null) {
         if ($directory !== null && is_dir("$directory/.git")) {
             throw new GitException("Repo already exists in $directory.");
         }
@@ -786,7 +786,7 @@ class GitRepository implements IGit {
      * @param array|NULL
      * @return bool
      */
-    public static function isRemoteUrlReadable($url, array $refs = null) {
+    public static function isRemoteUrlReadable($url, ?array $refs = null) {
         $env = '';
 
         if (DIRECTORY_SEPARATOR === '\\') { // Windows
