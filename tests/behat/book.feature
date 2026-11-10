@@ -1,5 +1,5 @@
 @local @opensourcelearning @local_versioncontrol @javascript
-Feature: In a book, create chapters and sub chapters
+Feature: Version control tracks changes to books
   In order to create chapters and subchapters
   As a teacher
   I need to add chapters and subchapters to a book.

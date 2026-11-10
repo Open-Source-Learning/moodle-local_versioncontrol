@@ -632,7 +632,10 @@ class GitRepository implements IGit {
         exec($cmd . ' 2>&1', $this->lastrunoutput, $ret);
 
         if ($ret !== 0) {
-            throw new GitException("Command '$cmd' failed (exit-code $ret).", $ret);
+            // Restore the working directory, otherwise it is left pointing at the repository.
+            $this->end();
+            $output = implode("\n", $this->lastrunoutput ?: []);
+            throw new GitException("Command '$cmd' failed (exit-code $ret): $output", $ret);
         }
 
         return $this;
@@ -686,7 +689,7 @@ class GitRepository implements IGit {
                 'git init',
                 $params,
                 $directory,
-        )), $output, $returnCode);
+        )) . ' 2>&1', $output, $returnCode);
 
         if ($returnCode !== 0) {
             throw new GitException("Git init failed (directory $directory).");

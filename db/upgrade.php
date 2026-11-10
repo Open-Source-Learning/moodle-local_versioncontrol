@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Upgrade steps for local_versioncontrol.
+ *
  * @package local_versioncontrol
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -23,6 +25,12 @@
  * @copyright 2021, Andrew Hancox
  */
 
+/**
+ * Upgrade local_versioncontrol.
+ *
+ * @param int $oldversion The version being upgraded from.
+ * @return bool
+ */
 function xmldb_local_versioncontrol_upgrade($oldversion) {
 
     global $DB;

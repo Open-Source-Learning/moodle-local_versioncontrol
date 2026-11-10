@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Library callbacks for local_versioncontrol.
+ *
  * @package local_versioncontrol
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -41,15 +43,22 @@ function local_versioncontrol_coursemodule_standard_elements($formwrapper, $mfor
 
     $repo = repo::get_record([
             'instancetype' => repo::INSTANCETYPE_COURSEMODULECONTEXT,
-            'instanceid'   => $PAGE->context->id
+            'instanceid'   => $PAGE->context->id,
     ]);
 
     $mform->addElement('header', 'versioncontrol', get_string('pluginname', 'local_versioncontrol'));
-    $mform->addElement('select', 'local_versioncontrol_trackingtype', get_string('trackingtype', 'local_versioncontrol'),
-            repo::gettrackingtypes(),
-            ['required' => 'required']);
+    $mform->addElement(
+        'select',
+        'local_versioncontrol_trackingtype',
+        get_string('trackingtype', 'local_versioncontrol'),
+        repo::gettrackingtypes(),
+        ['required' => 'required']
+    );
 
-    $defaultforactivity = get_config('local_versioncontrol', 'autoenableforactivitytype_' . $formwrapper->get_current()->modulename);
+    $defaultforactivity = get_config(
+        'local_versioncontrol',
+        'autoenableforactivitytype_' . $formwrapper->get_current()->modulename
+    );
     if ($repo) {
         $default = $repo->get('trackingtype');
     } else if (!empty($formwrapper->get_coursemodule)) {
@@ -79,11 +88,11 @@ function local_versioncontrol_coursemodule_edit_post_actions($data, $course) {
     $context = context_module::instance($data->coursemodule);
     $repo = repo::get_record([
             'instancetype' => repo::INSTANCETYPE_COURSEMODULECONTEXT,
-            'instanceid'   => $context->id
+            'instanceid'   => $context->id,
     ]);
 
     if (empty($repo) && $data->local_versioncontrol_trackingtype == repo::TRACKINGTYPE_NONE) {
-       return $data;
+        return $data;
     } else if (empty($repo)) {
         $repo = new repo();
         $repo->set('trackingtype', $data->local_versioncontrol_trackingtype);
@@ -110,38 +119,48 @@ function local_versioncontrol_coursemodule_edit_post_actions($data, $course) {
     return $data;
 }
 
+/**
+ * Add version control links to the course and activity settings navigation.
+ *
+ * @param settings_navigation $nav The settings navigation object.
+ * @param context $context The context of the current page.
+ */
 function local_versioncontrol_extend_settings_navigation(settings_navigation $nav, context $context) {
     if (!has_capability('local/versioncontrol:manage', $context)) {
         return;
     }
 
     if ($context->contextlevel == CONTEXT_MODULE) {
-        $navigation_node = $nav->get('modulesettings');
+        $navigationnode = $nav->get('modulesettings');
         $instancetype = repo::INSTANCETYPE_COURSEMODULECONTEXT;
     } else if ($context->contextlevel == CONTEXT_COURSE) {
-        $navigation_node = $nav->get('courseadmin');
+        $navigationnode = $nav->get('courseadmin');
         $instancetype = repo::INSTANCETYPE_COURSECONTEXT;
     } else {
         return;
     }
 
-    if ($navigation_node) {
-        $navigation_node->add(
-                get_string('managerepo', 'local_versioncontrol'),
-                new moodle_url('/local/versioncontrol/managerepo.php',
-                        ['instanceid' => $context->id, 'instancetype' => $instancetype])
+    if ($navigationnode) {
+        $navigationnode->add(
+            get_string('managerepo', 'local_versioncontrol'),
+            new moodle_url(
+                '/local/versioncontrol/managerepo.php',
+                ['instanceid' => $context->id, 'instancetype' => $instancetype]
+            )
         );
 
         $repo = repo::get_record([
                 'instancetype' => $instancetype,
-                'instanceid'   => $context->id
+                'instanceid'   => $context->id,
         ]);
 
         if ($repo && $repo->get('trackingtype') == repo::TRACKINGTYPE_MANUAL) {
-            $navigation_node->add(
-                    get_string('makecommit', 'local_versioncontrol'),
-                    new moodle_url('/local/versioncontrol/makecommit.php',
-                            ['repo' => $repo->get('id')])
+            $navigationnode->add(
+                get_string('makecommit', 'local_versioncontrol'),
+                new moodle_url(
+                    '/local/versioncontrol/makecommit.php',
+                    ['repo' => $repo->get('id')]
+                )
             );
         }
     }

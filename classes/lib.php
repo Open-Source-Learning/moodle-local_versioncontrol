@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Helper functions for local_versioncontrol.
+ *
  * @package local_versioncontrol
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -30,16 +32,20 @@ use core\notification;
 use html_writer;
 use moodle_url;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
- * Class for loading/storing data changesets from the DB.
+ * Helper functions for local_versioncontrol.
  *
- * @copyright  2018 David Monllao
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package local_versioncontrol
  */
 class lib {
-    public static function js_call_amd_suppress_warning($fullmodule, $func = null, $params = array()) {
+    /**
+     * Call an AMD module without triggering the developer debugging warning about large parameters.
+     *
+     * @param string $fullmodule The AMD module name.
+     * @param string|null $func The function to call.
+     * @param array $params Parameters to pass to the function.
+     */
+    public static function js_call_amd_suppress_warning($fullmodule, $func = null, $params = []) {
         global $CFG, $PAGE;
 
         $temp = $CFG->debugdeveloper;
@@ -50,6 +56,9 @@ class lib {
         $CFG->debugdeveloper = $temp;
     }
 
+    /**
+     * Show a notification prompting the user to commit if there are uncommitted changes.
+     */
     public static function showwarnings() {
         global $PAGE, $SESSION;
 
@@ -83,7 +92,7 @@ class lib {
             $cmrepo = repo::get_record([
                 'instancetype'    => repo::INSTANCETYPE_COURSEMODULECONTEXT,
                 'instanceid'      => $context->id,
-                'possiblechanges' => true
+                'possiblechanges' => true,
             ]);
         }
 
@@ -91,7 +100,7 @@ class lib {
         $courserepo = repo::get_record([
             'instancetype'    => repo::INSTANCETYPE_COURSECONTEXT,
             'instanceid'      => $coursecontext->id,
-            'possiblechanges' => true
+            'possiblechanges' => true,
         ]);
 
         $repos = [];
@@ -115,8 +124,10 @@ class lib {
                 ": "
                 .
                 html_writer::link(
-                    new moodle_url('/local/versioncontrol/makecommit.php',
-                        ['repo' => $repo->get('id')]),
+                    new moodle_url(
+                        '/local/versioncontrol/makecommit.php',
+                        ['repo' => $repo->get('id')]
+                    ),
                     get_string('makecommit', 'local_versioncontrol')
                 )
             );

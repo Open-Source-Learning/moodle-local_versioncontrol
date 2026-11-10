@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Form used to configure version control for a course or activity.
+ *
  * @package local_versioncontrol
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -27,11 +29,19 @@ namespace local_versioncontrol;
 
 use core\form\persistent;
 
+/**
+ * Form used to configure version control for a course or activity.
+ *
+ * @package local_versioncontrol
+ */
 class repoform extends persistent {
     /** @var string Persistent class name. */
     protected static $persistentclass = 'local_versioncontrol\\repo';
 
-    function definition() {
+    /**
+     * Form definition.
+     */
+    public function definition() {
         $mform = $this->_form;
 
         $mform->addElement('hidden', 'instancetype');
@@ -51,6 +61,11 @@ class repoform extends persistent {
         $this->add_action_buttons();
     }
 
+    /**
+     * Save the submitted form data and queue a commit if required.
+     *
+     * @return bool True if the form was submitted and saved.
+     */
     public function handlepostback() {
         global $USER;
 

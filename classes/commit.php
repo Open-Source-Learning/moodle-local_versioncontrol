@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Persistent representing a single commit to a repository.
+ *
  * @package local_versioncontrol
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -27,13 +29,10 @@ namespace local_versioncontrol;
 
 use core\persistent;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
- * Class for loading/storing data changesets from the DB.
+ * Persistent representing a single commit to a repository.
  *
- * @copyright  2018 David Monllao
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package local_versioncontrol
  */
 class commit extends persistent {
     /**

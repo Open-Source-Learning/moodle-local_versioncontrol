@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Table listing the commits made to a repository.
+ *
  * @package local_versioncontrol
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -34,9 +36,21 @@ global $CFG;
 require_once($CFG->dirroot . '/lib/tablelib.php');
 require_once($CFG->dirroot . '/user/profile/lib.php');
 
+/**
+ * Table listing the commits made to a repository.
+ *
+ * @package local_versioncontrol
+ */
 class commits_table extends table_sql {
+    /** @var array Filter parameters for the table. */
     private mixed $filterparams;
 
+    /**
+     * Constructor.
+     *
+     * @param array $filterparams Filter parameters, must include repoid.
+     * @param string $sortcolumn The default sort column.
+     */
     public function __construct($filterparams, $sortcolumn) {
         parent::__construct('managecommits_table');
 
@@ -66,10 +80,22 @@ class commits_table extends table_sql {
         );
     }
 
+    /**
+     * Render the message column.
+     *
+     * @param \stdClass $commit The row.
+     * @return string
+     */
     public function col_message($commit) {
         return text_to_html($commit->message);
     }
 
+    /**
+     * Render the time column.
+     *
+     * @param \stdClass $commit The row.
+     * @return string
+     */
     public function col_time($commit) {
         if (empty($commit->timecreated)) {
             return '';
@@ -78,6 +104,12 @@ class commits_table extends table_sql {
         return userdate_htmltime($commit->timecreated);
     }
 
+    /**
+     * Render the actions column.
+     *
+     * @param \stdClass $commit The row.
+     * @return string
+     */
     public function col_actions($commit) {
         global $OUTPUT;
 

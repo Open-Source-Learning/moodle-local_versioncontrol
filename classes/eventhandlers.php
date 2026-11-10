@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Event observers for local_versioncontrol.
+ *
  * @package local_versioncontrol
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -27,13 +29,18 @@ namespace local_versioncontrol;
 
 use context_course;
 use core\event\base;
-use core\event\course_created;
-use core\event\course_module_updated;
 use core\event\question_base;
 
+/**
+ * Event observers for local_versioncontrol.
+ *
+ * @package local_versioncontrol
+ */
 class eventhandlers {
     /**
-     * @param course_module_updated $event
+     * Record a change to a course or activity against any repositories tracking it.
+     *
+     * @param base $event The event that caused the change.
      */
     public static function recordchange(base $event) {
         global $CFG;
@@ -71,7 +78,9 @@ class eventhandlers {
     }
 
     /**
-     * @param course_created $event
+     * Set up version control on a new course if enabled by default.
+     *
+     * @param base $event The course created event.
      */
     public static function setcoursedefaults(base $event) {
         $repo = repo::get_record(['instanceid' => $event->contextid, 'instancetype' => repo::INSTANCETYPE_COURSECONTEXT]);
@@ -102,6 +111,11 @@ class eventhandlers {
         }
     }
 
+    /**
+     * Record a change to a question against any quizzes using it.
+     *
+     * @param question_base $event The question event.
+     */
     public static function questionchange(question_base $event) {
         global $DB;
 

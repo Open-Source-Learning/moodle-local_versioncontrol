@@ -1,5 +1,5 @@
 @local @opensourcelearning @local_versioncontrol @mod @mod_quiz
-Feature: Attempt a quiz
+Feature: Version control tracks changes to quizzes
   As a student
   In order to demonstrate what I know
   I need to be able to attempt quizzes

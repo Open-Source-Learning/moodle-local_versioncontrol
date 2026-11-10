@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Hook callback for before_standard_top_of_body_html_generation.
+ *
  * @package local_versioncontrol
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -27,7 +29,15 @@ namespace local_versioncontrol\hooks;
 
 use local_versioncontrol\lib;
 
+/**
+ * Hook callback for before_standard_top_of_body_html_generation.
+ *
+ * @package local_versioncontrol
+ */
 class before_standard_top_of_body_html_generation {
+    /**
+     * Show warnings about uncommitted changes.
+     */
     public static function execute() {
         lib::showwarnings();
     }

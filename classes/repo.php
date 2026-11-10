@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Persistent representing a version controlled repository.
+ *
  * @package local_versioncontrol
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -36,13 +38,10 @@ use local_versioncontrol\task\commitchanges_task;
 use PharData;
 use core\task\manager;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
- * Class for loading/storing data changesets from the DB.
+ * Persistent representing a version controlled repository for a course or activity.
  *
- * @copyright  2018 David Monllao
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package local_versioncontrol
  */
 class repo extends persistent {
     /**
@@ -50,23 +49,45 @@ class repo extends persistent {
      */
     const TABLE = 'local_versioncontrol_repo';
 
+    /** Repository tracks a course module context. */
     const INSTANCETYPE_COURSEMODULECONTEXT = 10;
+    /** Repository tracks a course context. */
     const INSTANCETYPE_COURSECONTEXT = 20;
 
+    /** Changes are not tracked. */
     const TRACKINGTYPE_NONE = 10;
+    /** Changes are committed manually by the user. */
     const TRACKINGTYPE_MANUAL = 20;
+    /** Changes are committed automatically as they happen. */
     const TRACKINGTYPE_AUTOMATIC = 30;
+    /** Changes are committed automatically once a night. */
     const TRACKINGTYPE_AUTOMATIC_NIGHTLY = 40;
 
+    /**
+     * Get the available tracking types keyed by value, with human readable names.
+     *
+     * @return array
+     */
     public static function gettrackingtypes() {
-        return [
-                self::TRACKINGTYPE_NONE      => get_string("trackingtype_" . self::TRACKINGTYPE_NONE, 'local_versioncontrol'),
-                self::TRACKINGTYPE_MANUAL    => get_string("trackingtype_" . self::TRACKINGTYPE_MANUAL, 'local_versioncontrol'),
-                self::TRACKINGTYPE_AUTOMATIC => get_string("trackingtype_" . self::TRACKINGTYPE_AUTOMATIC, 'local_versioncontrol'),
-                self::TRACKINGTYPE_AUTOMATIC_NIGHTLY => get_string("trackingtype_" . self::TRACKINGTYPE_AUTOMATIC_NIGHTLY, 'local_versioncontrol'),
-        ];
+        $types = [];
+        foreach (
+            [
+            self::TRACKINGTYPE_NONE,
+            self::TRACKINGTYPE_MANUAL,
+            self::TRACKINGTYPE_AUTOMATIC,
+            self::TRACKINGTYPE_AUTOMATIC_NIGHTLY,
+            ] as $type
+        ) {
+            $types[$type] = get_string('trackingtype_' . $type, 'local_versioncontrol');
+        }
+        return $types;
     }
 
+    /**
+     * Get the available tracking types keyed by the machine name used in the CLI.
+     *
+     * @return array
+     */
     public static function gettrackingtypes_machinenames() {
         return [
                 'none'   => self::TRACKINGTYPE_NONE,
@@ -111,6 +132,11 @@ class repo extends persistent {
         ];
     }
 
+    /**
+     * Get the path to the git repository on disk.
+     *
+     * @return string
+     */
     private function getrepodirectory() {
         global $CFG;
 
@@ -119,6 +145,11 @@ class repo extends persistent {
         return "$CFG->dataroot/local_versioncontrol/$instancetype/$contextid/";
     }
 
+    /**
+     * Record an event against the repository and queue a commit if tracking automatically.
+     *
+     * @param base $event The event that caused the change.
+     */
     public function queuecommitchangestask_from_event(base $event) {
         $messages = $this->get('pendinglogmessages');
         if (!empty($messages)) {
@@ -136,6 +167,13 @@ class repo extends persistent {
         }
     }
 
+    /**
+     * Queue an adhoc task to commit the current state of the course or activity.
+     *
+     * @param int $userid The user the commit is attributed to.
+     * @param int $timecreated The time of the change.
+     * @param string|null $message The commit message.
+     */
     public function queuecommitchangestask($userid, $timecreated, $message = null) {
         $task = new commitchanges_task();
         $task->set_custom_data(['repoid'        => $this->get('id'),
@@ -157,6 +195,14 @@ class repo extends persistent {
         $this->update();
     }
 
+    /**
+     * Back up the course or activity and commit any changes to the git repository.
+     *
+     * @param int $userid The user the commit is attributed to.
+     * @param int $timecreated The time of the change.
+     * @param string|null $usermessage The commit message, defaults to the pending log messages.
+     * @return commit|false The commit, or false if there were no changes.
+     */
     public function commitchanges($userid, $timecreated, $usermessage = '') {
         global $CFG, $DB;
 
@@ -217,9 +263,14 @@ class repo extends persistent {
             $repo = new GitRepository($reporoot);
         }
 
+        // Git refuses to commit without a committer identity, which the web server user often lacks.
+        $noreplyuser = core_user::get_noreply_user();
+        $repo->execute(['config', 'user.name', fullname($noreplyuser)]);
+        $repo->execute(['config', 'user.email', $noreplyuser->email]);
+
         $tempfolder = rtrim($tempfolder, '/');
         $phar = new PharData($tempfolder . '/' . $tempfilename . '.tar.gz');
-        $phar->decompress(); // creates /path/to/my.tar
+        $phar->decompress(); // Creates /path/to/my.tar.
         $phar->extractTo($reporoot, null, true);
 
         $files = glob($tempfolder . '/*');
@@ -235,7 +286,7 @@ class repo extends persistent {
         foreach ($unwantedfiles as $unwantedfile) {
             $archiveindex = $reporoot . $unwantedfile;
             if (file_exists($archiveindex)) {
-                unlink($archiveindex); // delete file
+                unlink($archiveindex); // Delete file.
             }
         }
 
@@ -285,6 +336,13 @@ class repo extends persistent {
         return $changeset;
     }
 
+    /**
+     * Write an archive of the repository at the given commit.
+     *
+     * @param commit $commit The commit to archive.
+     * @param string $tempfile The path to write the archive to.
+     * @return mixed
+     */
     public function archive(commit $commit, string $tempfile) {
         global $CFG;
 
@@ -295,6 +353,13 @@ class repo extends persistent {
         return $repo->archive($commit->get('githash'), $tempfile);
     }
 
+    /**
+     * Get the diff for a commit, either against the previous commit or against HEAD.
+     *
+     * @param commit $commit The commit to get the changes for.
+     * @param bool $comparetohead Whether to compare against HEAD rather than the previous commit.
+     * @return string
+     */
     public function getchangeset(commit $commit, $comparetohead) {
         global $CFG;
 
@@ -309,7 +374,7 @@ class repo extends persistent {
                     'id'     => $commit->get('id'),
             ], 'id desc');
             if (!$previouscommitsinmoodle) {
-                $compareto = '4b825dc642cb6eb9a060e54bf8d69288fbee4904'; // Empty sha (prior to first commit)
+                $compareto = '4b825dc642cb6eb9a060e54bf8d69288fbee4904'; // Empty sha (prior to first commit).
             } else {
                 $previouscommitinmoodle = reset($previouscommitsinmoodle);
                 $compareto = $previouscommitinmoodle->get('githash');

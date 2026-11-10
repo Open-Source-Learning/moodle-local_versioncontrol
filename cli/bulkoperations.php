@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * CLI script to bulk enable or disable version control.
+ *
  * @package local_versioncontrol
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -46,7 +48,7 @@ $shortparams = [
         'o' => 'overridecurrent',
 ];
 
-// now get cli options
+// Now get cli options.
 [$options, $unrecognized] = cli_get_params($longparams, $shortparams);
 
 if ($unrecognized) {
@@ -81,7 +83,7 @@ $overridecurrent = !empty($options['overridecurrent']);
 if ($activitytype !== '' && $trackingtype !== '') {
     if (!in_array($trackingtype, array_keys(repo::gettrackingtypes_machinenames()))) {
         echo "Unknown tracking type: " . $trackingtype . "\n";
-        echo "Valid tracking type are: \n" . print_r(repo::gettrackingtypes_machinenames(), true);
+        echo "Valid tracking types are: " . implode(', ', array_keys(repo::gettrackingtypes_machinenames())) . "\n";
         die;
     }
 

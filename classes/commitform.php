@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Form used to make a manual commit.
+ *
  * @package local_versioncontrol
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -25,13 +27,23 @@
 
 namespace local_versioncontrol;
 
+defined('MOODLE_INTERNAL') || die();
+
 require_once($CFG->libdir . '/formslib.php');
 
+/**
+ * Form used to make a manual commit.
+ *
+ * @package local_versioncontrol
+ */
 class commitform extends \moodleform {
     /** @var string Persistent class name. */
     protected static $commitclass = 'local_versioncontrol\\commit';
 
-    function definition() {
+    /**
+     * Form definition.
+     */
+    public function definition() {
         $mform = $this->_form;
 
         $mform->addElement('textarea', 'message', get_string('message', 'local_versioncontrol'), ['rows' => 4, 'cols' => 60]);

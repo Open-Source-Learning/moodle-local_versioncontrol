@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Adhoc task to commit changes to a repository.
+ *
  * @package local_versioncontrol
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -26,11 +28,13 @@
 namespace local_versioncontrol\task;
 
 use core\task\adhoc_task;
-use local_courseresetter\courseresetter;
 use local_versioncontrol\repo;
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Adhoc task to commit changes to a repository.
+ *
+ * @package local_versioncontrol
+ */
 class commitchanges_task extends adhoc_task {
     /**
      * Run the task.

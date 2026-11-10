@@ -15,18 +15,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Unit tests for (some of) mod/book/lib.php.
+ * Unit tests for local_versioncontrol change tracking.
  *
  * @package    local_versioncontrol
- * @category   phpunit
- * @copyright  2015 Juan Leyva <juan@moodle.com>
+ * @copyright  2021, Andrew Hancox
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace mod_book;
-
-use local_versioncontrol\commit;
-use local_versioncontrol\repo;
+namespace local_versioncontrol;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -34,12 +30,13 @@ global $CFG;
 require_once($CFG->dirroot . '/mod/book/lib.php');
 
 /**
- * Unit tests for (some of) mod/book/lib.php.
+ * Unit tests for local_versioncontrol change tracking.
  *
- * @package    mod_book
- * @category   phpunit
- * @copyright  2015 Juan Leyva <juan@moodle.com>
+ * @package    local_versioncontrol
+ * @copyright  2021, Andrew Hancox
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \local_versioncontrol\repo
+ * @covers     \local_versioncontrol\task\commitchanges_task
  */
 final class basics_test extends \advanced_testcase {
     public function setUp(): void {
@@ -76,12 +73,14 @@ final class basics_test extends \advanced_testcase {
 
         $this->run_all_adhoc_tasks();
 
-        $commits = commit::get_records();
+        $commits = commit::get_records([], 'id');
 
         $this->assertCount(2, $commits);
 
         $firstcommit = array_shift($commits);
         $secondcommit = array_shift($commits);
+        $this->assertEquals(get_string('initialcommit', 'local_versioncontrol'), $firstcommit->get('message'));
+        $this->assertNotEquals($firstcommit->get('githash'), $secondcommit->get('githash'));
     }
 
     public function test_automaticnightly_change_tracking(): void {

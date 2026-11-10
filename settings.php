@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Admin settings for local_versioncontrol.
+ *
  * @package local_versioncontrol
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -24,6 +26,8 @@
  */
 
 use local_versioncontrol\repo;
+
+defined('MOODLE_INTERNAL') || die();
 
 if (!empty($hassiteconfig) && !empty($ADMIN)) {
     $ADMIN->add('localplugins', new admin_category('versioncontrol', new lang_string('pluginname', 'local_versioncontrol')));
