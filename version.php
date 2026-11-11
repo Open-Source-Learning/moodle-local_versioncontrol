@@ -28,7 +28,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->version   = 2026111101;
-$plugin->requires  = 2015051100; // Moodle 3.9.
+$plugin->requires  = 2024100700; // Moodle 4.5.
 $plugin->component = 'local_versioncontrol';
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->release   = '1.0 (Build: 2021020400)';
