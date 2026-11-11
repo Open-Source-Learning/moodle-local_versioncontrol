@@ -107,5 +107,17 @@ function xmldb_local_versioncontrol_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026111100, 'local', 'versioncontrol');
     }
 
+    if ($oldversion < 2026111101) {
+        // Whether the context is frozen for non-gradeable users while there are uncommitted changes.
+        $table = new xmldb_table('local_versioncontrol_repo');
+        $field = new xmldb_field('contextlocking', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0', 'lockedtouserid');
+
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        upgrade_plugin_savepoint(true, 2026111101, 'local', 'versioncontrol');
+    }
+
     return true;
 }

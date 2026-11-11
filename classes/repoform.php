@@ -58,6 +58,8 @@ class repoform extends persistent {
             ['required' => 'required']
         );
 
+        repo::add_contextlocking_element($mform, 'contextlocking', 'trackingtype');
+
         $this->add_action_buttons();
     }
 

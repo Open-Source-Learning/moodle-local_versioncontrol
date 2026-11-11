@@ -70,6 +70,10 @@ function local_versioncontrol_coursemodule_standard_elements($formwrapper, $mfor
     }
 
     $mform->setDefault('local_versioncontrol_trackingtype', $default);
+
+    if (repo::add_contextlocking_element($mform, 'local_versioncontrol_contextlocking', 'local_versioncontrol_trackingtype')) {
+        $mform->setDefault('local_versioncontrol_contextlocking', $repo ? $repo->get('contextlocking') : false);
+    }
 }
 
 /**
@@ -98,6 +102,9 @@ function local_versioncontrol_coursemodule_edit_post_actions($data, $course) {
         $repo->set('trackingtype', $data->local_versioncontrol_trackingtype);
         $repo->set('instancetype', repo::INSTANCETYPE_COURSEMODULECONTEXT);
         $repo->set('instanceid', $context->id);
+        if (isset($data->local_versioncontrol_contextlocking)) {
+            $repo->set('contextlocking', !empty($data->local_versioncontrol_contextlocking));
+        }
 
         if ($repo->get('trackingtype') == repo::TRACKINGTYPE_MANUAL) {
             $repo->set('possiblechanges', true);
@@ -107,6 +114,9 @@ function local_versioncontrol_coursemodule_edit_post_actions($data, $course) {
         $repo->create();
     } else {
         $repo->set('trackingtype', $data->local_versioncontrol_trackingtype);
+        if (isset($data->local_versioncontrol_contextlocking)) {
+            $repo->set('contextlocking', !empty($data->local_versioncontrol_contextlocking));
+        }
         $repo->update();
     }
 

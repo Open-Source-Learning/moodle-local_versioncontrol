@@ -123,6 +123,10 @@ class repo extends persistent {
                         'type'    => PARAM_INT,
                         'default' => 0,
                 ],
+                'contextlocking' => [
+                        'type'    => PARAM_BOOL,
+                        'default' => false,
+                ],
                 'trackingtype'    => [
                         'type'    => PARAM_INT,
                         'choices' => [
@@ -134,6 +138,44 @@ class repo extends persistent {
                         'default' => self::TRACKINGTYPE_NONE,
                 ],
         ];
+    }
+
+    /**
+     * Whether context freezing is enabled on the site, which context locking relies on.
+     *
+     * @return bool
+     */
+    public static function contextlockingavailable(): bool {
+        global $CFG;
+
+        return !empty($CFG->contextlocking);
+    }
+
+    /**
+     * Add the context locking option to a form, if context freezing is enabled on the site.
+     *
+     * The option only applies to manual tracking, so it is hidden for other tracking types.
+     *
+     * @param \MoodleQuickForm $mform The form to add the element to.
+     * @param string $elementname Name of the context locking element.
+     * @param string $trackingtypeelement Name of the tracking type element.
+     * @return bool Whether the element was added.
+     */
+    public static function add_contextlocking_element(
+        \MoodleQuickForm $mform,
+        string $elementname,
+        string $trackingtypeelement
+    ): bool {
+        if (!self::contextlockingavailable()) {
+            return false;
+        }
+
+        $mform->addElement('advcheckbox', $elementname, get_string('contextlocking', 'local_versioncontrol'));
+        $mform->addHelpButton($elementname, 'contextlocking', 'local_versioncontrol');
+        $mform->setType($elementname, PARAM_BOOL);
+        $mform->hideIf($elementname, $trackingtypeelement, 'neq', self::TRACKINGTYPE_MANUAL);
+
+        return true;
     }
 
     /**
@@ -212,7 +254,6 @@ class repo extends persistent {
         manager::queue_adhoc_task($task, true);
 
         $this->set('possiblechanges', false);
-        $this->set('lockedtouserid', 0);
         $this->set('lockedtouserid', 0);
         $this->update();
     }
