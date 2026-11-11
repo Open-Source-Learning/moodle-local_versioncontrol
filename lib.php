@@ -132,6 +132,22 @@ function local_versioncontrol_coursemodule_edit_post_actions($data, $course) {
 }
 
 /**
+ * Freeze the course or activity being accessed if it has uncommitted changes.
+ *
+ * Called at the end of require_login(), which is as early in the page as the course and activity are known,
+ * so the context is frozen before the page processes any submitted data.
+ *
+ * @param mixed $courseorid The course object or id.
+ * @param bool $autologinguest Whether guests are logged in automatically.
+ * @param mixed $cm The course module, if any.
+ * @param bool $setwantsurltome Whether to set the wantsurl.
+ * @param bool $preventredirect Whether redirects are prevented.
+ */
+function local_versioncontrol_after_require_login($courseorid, $autologinguest, $cm, $setwantsurltome, $preventredirect) {
+    \local_versioncontrol\contextlock::apply_for_require_login($courseorid, $cm);
+}
+
+/**
  * Add version control links to the course and activity settings navigation.
  *
  * @param settings_navigation $nav The settings navigation object.
