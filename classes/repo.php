@@ -378,10 +378,9 @@ class repo extends persistent {
             $commitmessage = $message;
         }
 
-        $user = core_user::get_user($userid);
-        $fullname = fullname($user);
-        $author = "$fullname <$user->email>";
-        $githash = $repo->addAllChanges()->commit($commitmessage, ['--author' => $author])->getLastCommitId();
+        // The author is recorded against the commit in the database rather than in the Git history,
+        // so it can be removed for privacy requests without rewriting the repository.
+        $githash = $repo->addAllChanges()->commit($commitmessage)->getLastCommitId();
 
         $changeset = new commit();
         $changeset->set('githash', $githash);

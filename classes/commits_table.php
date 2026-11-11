@@ -74,7 +74,7 @@ class commits_table extends table_sql {
         $this->set_sql(
             "c.id, c.timecreated, c.usermodified, c.message $usernamesql",
             '{local_versioncontrol_commit} c
-                inner join {user} u on u.id = c.usermodified',
+                left join {user} u on u.id = c.usermodified',
             'repoid = :repoid',
             ['repoid' => $filterparams['repoid']]
         );
