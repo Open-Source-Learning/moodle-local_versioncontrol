@@ -69,9 +69,40 @@ Feature: Activities with uncommitted changes are frozen for other teachers
     Given I am on the "Forum 1" "forum activity editing" page logged in as "teacher1"
     And I set the field "Forum name" to "Forum 1 edited"
     And I press "Save and display"
+    And I should see "You have made changes to this activity which have not been committed to version control"
     And I log out
     And the following config values are set as admin:
       | contextlocking | 0 |
-    When I am on the "Forum 1 edited" "forum activity" page logged in as "teacher2"
+    # Teacher 2 can still change the settings and post, despite teacher 1's uncommitted changes.
+    When I am on the "Forum 1 edited" "forum activity editing" page logged in as "teacher2"
     Then I should not see "This is read-only"
-    And I should see "Add discussion topic"
+    And I set the field "Forum name" to "Forum 1 edited by teacher 2"
+    And I press "Save and display"
+    And I should see "Forum 1 edited by teacher 2"
+    And I add a new discussion to "Forum 1 edited by teacher 2" forum with:
+      | Subject | Posted by teacher 2 |
+      | Message | Not frozen          |
+    And I should see "Posted by teacher 2"
+
+  Scenario: Nothing is frozen when the activity does not have freezing enabled
+    # Context freezing is still enabled on the site, but not for this activity.
+    Given I am on the "Forum 1" "forum activity" page logged in as "admin"
+    And I navigate to "Version control" in current page administration
+    And I set the field "Freeze while changes are pending" to "0"
+    And I press "Save changes"
+    And I log out
+    And I am on the "Forum 1" "forum activity editing" page logged in as "teacher1"
+    And I set the field "Forum name" to "Forum 1 edited"
+    And I press "Save and display"
+    And I should see "You have made changes to this activity which have not been committed to version control"
+    And I log out
+    # Teacher 2 can still change the settings and post, despite teacher 1's uncommitted changes.
+    When I am on the "Forum 1 edited" "forum activity editing" page logged in as "teacher2"
+    Then I should not see "This is read-only"
+    And I set the field "Forum name" to "Forum 1 edited by teacher 2"
+    And I press "Save and display"
+    And I should see "Forum 1 edited by teacher 2"
+    And I add a new discussion to "Forum 1 edited by teacher 2" forum with:
+      | Subject | Posted by teacher 2 |
+      | Message | Not frozen          |
+    And I should see "Posted by teacher 2"
