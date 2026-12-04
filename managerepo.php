@@ -90,7 +90,7 @@ echo $OUTPUT->header();
 $form->display();
 
 if (isset($table)) {
-    $table->out(5000, true);
+    $table->out(50, true);
 }
 
 echo $OUTPUT->footer();
