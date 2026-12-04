@@ -18,6 +18,14 @@
     <location>lib/diff2html.js</location>
     <name>diff2html</name>
     <license>MIT</license>
+    <version>3.5.0</version>
+    <licenseversion>2014</licenseversion>
+  </library>
+  <library>
+    <location>lib/diff2html.min.css</location>
+    <name>diff2html</name>
+    <license>MIT</license>
+    <version>3.5.0</version>
     <licenseversion>2014</licenseversion>
   </library>
 </libraries>
