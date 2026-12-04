@@ -189,3 +189,16 @@ footer .inner { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wra
   .credit-inner { flex-wrap: wrap; }
   .credit .linkedin { margin-left: 0; }
 }
+
+/* Donations */
+.donate { border-bottom: 1px solid var(--line); background: linear-gradient(90deg, #fff7ef, #fff); padding: 24px 28px; }
+.donate-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; gap: 20px; }
+.donate p { margin: 0; color: var(--muted); font-size: 15.5px; max-width: 52em; }
+.donate .donate-title { color: var(--ink); font-weight: 700; font-size: 17px; margin-bottom: 2px; }
+.donate-icon { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgba(240, 131, 58, .14); color: var(--accent); }
+.donate-button { margin-left: auto; flex: none; background: var(--accent); }
+.donate-button:hover { background: #d96d24; }
+@media (max-width: 960px) {
+  .donate-inner { flex-wrap: wrap; }
+  .donate-button { margin-left: 0; }
+}
