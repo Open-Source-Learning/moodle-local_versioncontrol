@@ -141,6 +141,36 @@ class repo extends persistent {
     }
 
     /**
+     * Instance type for a context, or null if the context level is not supported.
+     *
+     * @param context $context
+     * @return int|null
+     */
+    public static function instancetype_for_context(context $context): ?int {
+        if ($context->contextlevel == CONTEXT_MODULE) {
+            return self::INSTANCETYPE_COURSEMODULECONTEXT;
+        }
+        if ($context->contextlevel == CONTEXT_COURSE) {
+            return self::INSTANCETYPE_COURSECONTEXT;
+        }
+        return null;
+    }
+
+    /**
+     * The context must exist and match the instance type.
+     *
+     * @param int $value
+     * @return true|\lang_string
+     */
+    protected function validate_instanceid($value) {
+        $context = context::instance_by_id($value, IGNORE_MISSING);
+        if (!$context || self::instancetype_for_context($context) !== (int) $this->raw_get('instancetype')) {
+            return new \lang_string('invalidinstance', 'local_versioncontrol');
+        }
+        return true;
+    }
+
+    /**
      * Whether context freezing is enabled on the site, which context locking relies on.
      *
      * @return bool

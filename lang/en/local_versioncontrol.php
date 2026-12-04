@@ -42,6 +42,7 @@ $string['contextlocking'] = 'Freeze while changes are pending';
 $string['contextlocking_help'] = 'When enabled, once a change has been made the course or activity is frozen (read-only) for everyone except the person who made the change, until the changes are committed. Learners and other users with a gradeable role are not affected. Requires context freezing to be enabled on the site.';
 $string['download'] = 'Download';
 $string['initialcommit'] = 'Initial commit';
+$string['invalidinstance'] = 'The repository does not match a supported course or activity context.';
 $string['key'] = 'Key:';
 $string['makecommit'] = 'Commit to version control';
 $string['makecommitdetectedchanges'] = 'Commit detected changes to version control';

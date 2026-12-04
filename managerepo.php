@@ -31,12 +31,16 @@ use local_versioncontrol\repoform;
 
 require_once(dirname(__FILE__) . '/../../config.php');
 $instanceid = required_param('instanceid', PARAM_INT);
-$instancetype = required_param('instancetype', PARAM_INT);
 
 $context = context::instance_by_id($instanceid);
 
 require_login();
 require_capability('local/versioncontrol:manage', $context);
+
+$instancetype = repo::instancetype_for_context($context);
+if ($instancetype === null) {
+    throw new \moodle_exception('invalidinstance', 'local_versioncontrol');
+}
 
 $url = new moodle_url('/local/versioncontrol/managerepo.php', ['instanceid' => $instanceid, 'instancetype' => $instancetype]);
 
