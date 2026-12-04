@@ -58,6 +58,8 @@ class repoform extends persistent {
             ['required' => 'required']
         );
 
+        repo::add_contextlocking_element($mform, 'contextlocking', 'trackingtype');
+
         $this->add_action_buttons();
     }
 
@@ -90,6 +92,7 @@ class repoform extends persistent {
             $persistent->queuecommitchangestask($USER->id, time());
         } else if ($persistent->get('trackingtype') == repo::TRACKINGTYPE_MANUAL) {
             $persistent->set('possiblechanges', true);
+            $persistent->set('lockedtouserid', $USER->id);
             $persistent->update();
         }
 

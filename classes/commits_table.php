@@ -56,7 +56,7 @@ class commits_table extends table_sql {
 
         $this->filterparams = $filterparams;
 
-        $this->define_columns(['time', 'message', 'fullname', 'actions']);
+        $this->define_columns(['timecreated', 'message', 'fullname', 'actions']);
         $this->define_headers([
                 get_string('time', 'local_versioncontrol'),
                 get_string('message', 'local_versioncontrol'),
@@ -65,6 +65,7 @@ class commits_table extends table_sql {
         ]);
         $this->collapsible(false);
         $this->sortable(true);
+        $this->no_sorting('actions');
         $this->pageable(true);
         $this->is_downloadable(false);
         $this->sort_default_column = $sortcolumn;
@@ -74,7 +75,7 @@ class commits_table extends table_sql {
         $this->set_sql(
             "c.id, c.timecreated, c.usermodified, c.message $usernamesql",
             '{local_versioncontrol_commit} c
-                inner join {user} u on u.id = c.usermodified',
+                left join {user} u on u.id = c.usermodified',
             'repoid = :repoid',
             ['repoid' => $filterparams['repoid']]
         );
@@ -91,12 +92,12 @@ class commits_table extends table_sql {
     }
 
     /**
-     * Render the time column.
+     * Render the time the commit was made.
      *
      * @param \stdClass $commit The row.
      * @return string
      */
-    public function col_time($commit) {
+    public function col_timecreated($commit) {
         if (empty($commit->timecreated)) {
             return '';
         }

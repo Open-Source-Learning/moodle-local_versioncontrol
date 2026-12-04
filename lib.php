@@ -70,6 +70,10 @@ function local_versioncontrol_coursemodule_standard_elements($formwrapper, $mfor
     }
 
     $mform->setDefault('local_versioncontrol_trackingtype', $default);
+
+    if (repo::add_contextlocking_element($mform, 'local_versioncontrol_contextlocking', 'local_versioncontrol_trackingtype')) {
+        $mform->setDefault('local_versioncontrol_contextlocking', $repo ? $repo->get('contextlocking') : false);
+    }
 }
 
 /**
@@ -98,14 +102,21 @@ function local_versioncontrol_coursemodule_edit_post_actions($data, $course) {
         $repo->set('trackingtype', $data->local_versioncontrol_trackingtype);
         $repo->set('instancetype', repo::INSTANCETYPE_COURSEMODULECONTEXT);
         $repo->set('instanceid', $context->id);
+        if (isset($data->local_versioncontrol_contextlocking)) {
+            $repo->set('contextlocking', !empty($data->local_versioncontrol_contextlocking));
+        }
 
         if ($repo->get('trackingtype') == repo::TRACKINGTYPE_MANUAL) {
             $repo->set('possiblechanges', true);
+            $repo->set('lockedtouserid', $USER->id);
         }
 
         $repo->create();
     } else {
         $repo->set('trackingtype', $data->local_versioncontrol_trackingtype);
+        if (isset($data->local_versioncontrol_contextlocking)) {
+            $repo->set('contextlocking', !empty($data->local_versioncontrol_contextlocking));
+        }
         $repo->update();
     }
 
@@ -113,10 +124,27 @@ function local_versioncontrol_coursemodule_edit_post_actions($data, $course) {
         $repo->queuecommitchangestask($USER->id, time());
     } else if ($repo->get('trackingtype') == repo::TRACKINGTYPE_MANUAL) {
         $repo->set('possiblechanges', true);
+        $repo->set('lockedtouserid', $USER->id);
         $repo->update();
     }
 
     return $data;
+}
+
+/**
+ * Freeze the course or activity being accessed if it has uncommitted changes.
+ *
+ * Called at the end of require_login(), which is as early in the page as the course and activity are known,
+ * so the context is frozen before the page processes any submitted data.
+ *
+ * @param mixed $courseorid The course object or id.
+ * @param bool $autologinguest Whether guests are logged in automatically.
+ * @param mixed $cm The course module, if any.
+ * @param bool $setwantsurltome Whether to set the wantsurl.
+ * @param bool $preventredirect Whether redirects are prevented.
+ */
+function local_versioncontrol_after_require_login($courseorid, $autologinguest, $cm, $setwantsurltome, $preventredirect) {
+    \local_versioncontrol\contextlock::apply_for_require_login($courseorid, $cm);
 }
 
 /**

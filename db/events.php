@@ -52,7 +52,6 @@ $events = [
         '\mod_lesson\event\page_deleted',
         '\mod_lesson\event\page_moved',
         '\mod_lesson\event\page_updated',
-        '\mod_wiki\event\wiki',
         '\mod_wiki\event\page_created',
         '\mod_wiki\event\page_deleted',
         '\mod_wiki\event\page_updated',
