@@ -100,7 +100,7 @@ if ($activitytype !== '' && $trackingtype !== '') {
         die;
     }
 
-    cron_setup_user();
+    \core\cron::setup_user();
     $admin = get_admin();
 
     foreach ($ctxs as $ctx) {
