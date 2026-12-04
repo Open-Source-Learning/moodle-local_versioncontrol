@@ -350,7 +350,7 @@ class repo extends persistent {
         $file = $results['backup_destination'];
 
         $reporoot = $this->getrepodirectory();
-        @mkdir($reporoot, 0777, true);
+        make_writable_directory($reporoot);
 
         $tempfolder = make_temp_directory('local_versioncontrol' . '_' . $timecreated . '_' . $contextid);
         $file->copy_content_to($tempfolder . '/' . $tempfilename . '.tar.gz');
