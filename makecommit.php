@@ -40,6 +40,7 @@ $context = context::instance_by_id($repo->get('instanceid'));
 
 require_login();
 require_capability('local/versioncontrol:manage', $context);
+\local_versioncontrol\lib::require_context_access($context);
 
 $url = new moodle_url('/local/versioncontrol/makecommit.php', ['repo' => $repoid]);
 

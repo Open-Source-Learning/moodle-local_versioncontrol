@@ -39,6 +39,30 @@ use moodle_url;
  */
 class lib {
     /**
+     * Check the current user can reach the course or activity a repo belongs to.
+     *
+     * The plugin's pages call require_login() without a course so that context locking is not
+     * applied to them, so this does the enrolment and visibility checks that would otherwise be missed.
+     *
+     * @param \context $context A course or module context.
+     */
+    public static function require_context_access(\context $context): void {
+        if ($context->contextlevel == CONTEXT_MODULE) {
+            [$course, $cm] = get_course_and_cm_from_cmid($context->instanceid);
+            if (!can_access_course($course) || !$cm->uservisible) {
+                throw new \require_login_exception('Activity is not available');
+            }
+        } else if ($context->contextlevel == CONTEXT_COURSE) {
+            $course = get_course($context->instanceid);
+            if (!can_access_course($course)) {
+                throw new \require_login_exception('Course is not available');
+            }
+        } else {
+            throw new \moodle_exception('invalidinstance', 'local_versioncontrol');
+        }
+    }
+
+    /**
      * Call an AMD module without triggering the developer debugging warning about large parameters.
      *
      * @param string $fullmodule The AMD module name.

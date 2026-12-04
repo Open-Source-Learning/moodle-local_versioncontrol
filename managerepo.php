@@ -36,6 +36,7 @@ $context = context::instance_by_id($instanceid);
 
 require_login();
 require_capability('local/versioncontrol:manage', $context);
+\local_versioncontrol\lib::require_context_access($context);
 
 $instancetype = repo::instancetype_for_context($context);
 if ($instancetype === null) {
