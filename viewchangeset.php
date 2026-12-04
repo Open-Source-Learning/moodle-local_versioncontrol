@@ -50,11 +50,13 @@ if ($context->contextlevel == CONTEXT_MODULE) {
     $title = get_string('viewcommittoactivity', 'local_versioncontrol', $cm->get_formatted_name());
     $PAGE->set_cm($cm);
     $redirect = new moodle_url($cm->url);
+    $filename = $cm->modname . '_' . $cm->id;
 } else if ($context->contextlevel == CONTEXT_COURSE) {
     $course = get_course($context->instanceid);
     $title = get_string('viewcommittocourse', 'local_versioncontrol', format_string($course->fullname));
     $PAGE->set_course($course);
     $redirect = new moodle_url("/course/view.php", ['id' => $course->id]);
+    $filename = 'course_' . $course->id;
 }
 $PAGE->set_title($title);
 $PAGE->set_heading($title);
@@ -63,12 +65,12 @@ if (optional_param('download', false, PARAM_BOOL)) {
     $tempdir = make_request_directory();
     $tempfile = $tempdir . '/plugin.zip';
     $repo->archive($commit, $tempfile);
-    send_file($tempfile, $cm->id . '_' . $commit->get('githash') . '.mbz');
+    send_file($tempfile, $filename . '_' . substr($commit->get('githash'), 0, 12) . '.mbz', 0, 0, false, true);
     die();
 }
 
 $PAGE->requires->js(new moodle_url('/local/versioncontrol/lib/diff2html.js'));
-$PAGE->requires->css(new moodle_url('https://cdn.jsdelivr.net/npm/diff2html/bundles/css/diff2html.min.css'));
+$PAGE->requires->css(new moodle_url('/local/versioncontrol/lib/diff2html.min.css'));
 
 \local_versioncontrol\lib::js_call_amd_suppress_warning(
     'local_versioncontrol/diffrenderer',
