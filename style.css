@@ -202,3 +202,21 @@ footer .inner { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wra
   .donate-inner { flex-wrap: wrap; }
   .donate-button { margin-left: 0; }
 }
+
+/* Track record */
+.proven {
+  display: flex; gap: 26px; align-items: center; margin: 28px 0 8px; padding: 24px 26px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--wash);
+}
+.proven h3 { margin: 0 0 6px; font-size: 19px; }
+.proven p { margin: 0; font-size: 16px; color: var(--muted); }
+.proven p + p { margin-top: 8px; }
+.proven-figure {
+  flex: none; width: 128px; text-align: center; font-size: 12.5px; font-weight: 600; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--muted);
+}
+.proven-figure span { display: block; margin-top: 4px; font-size: 40px; line-height: 1.05; letter-spacing: -.02em; color: var(--brand); text-transform: none; }
+@media (max-width: 960px) {
+  .proven { flex-direction: column; align-items: flex-start; }
+  .proven-figure { width: auto; text-align: left; }
+}
