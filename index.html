@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Version control for Moodle – keep a full history of every course and activity</title>
+  <meta name="description" content="Version control for Moodle keeps a Git-backed history of your courses and activities. See exactly what changed, who changed it and why, compare versions, and stop colleagues overwriting each other's work.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6cbf'/%3E%3Ccircle cx='11' cy='9' r='3' fill='white'/%3E%3Ccircle cx='11' cy='23' r='3' fill='white'/%3E%3Ccircle cx='22' cy='13' r='3' fill='white'/%3E%3Cpath d='M11 12v8M22 16c0 4-5 4-9 6' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#">
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6cbf"/><circle cx="11" cy="9" r="3" fill="#fff"/><circle cx="11" cy="23" r="3" fill="#fff"/><circle cx="22" cy="13" r="3" fill="#fff"/><path d="M11 12v8M22 16c0 4-5 4-9 6" stroke="#fff" stroke-width="2" fill="none"/></svg>
+    Version control for Moodle
+  </a>
+  <nav>
+    <a href="#install">Install</a>
+    <a href="#walkthrough">How it works</a>
+    <a href="#reference">Reference</a>
+    <a href="#support">Support</a>
+    <a href="https://github.com/Open-Source-Learning/moodle-local_versioncontrol">GitHub</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Moodle plugin · local_versioncontrol</span>
+      <h1>A full history of every course and activity.</h1>
+      <p class="lead">See exactly what changed, who changed it and why. Compare any version with today's, download an old version, and stop colleagues overwriting each other's unfinished work.</p>
+      <div class="buttons">
+        <a class="button" href="#walkthrough">See how it works</a>
+        <a class="button secondary" href="#install">Install it</a>
+      </div>
+      <p class="compat">Moodle 4.5 to 5.1 · PostgreSQL, MySQL and MariaDB · Free and open source (GPL v3)</p>
+    </div>
+    <figure class="shot hero-shot">
+      <a class="frame" href="images/view-change.png"><img src="images/view-change.png" alt="The changes made by one commit, showing the old and new wording of a page side by side with changes highlighted" width="1862" height="1194"></a>
+    </figure>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="toc" aria-label="Contents">
+    <p>Overview</p>
+    <a href="#why">Why use it?</a>
+    <a href="#how">How it works</a>
+    <a href="#install">Requirements and installation</a>
+    <p>Setting up</p>
+    <a href="#site-defaults">Site defaults</a>
+    <a href="#course">Tracking a course</a>
+    <a href="#activity">Tracking an activity</a>
+    <a href="#tracking-types">Choosing a tracking type</a>
+    <p>Walkthrough</p>
+    <a href="#commit">Committing a change</a>
+    <a href="#freeze">Preventing clashes</a>
+    <a href="#history">Reviewing the history</a>
+    <a href="#view-change">Seeing what changed</a>
+    <a href="#compare">Comparing with today</a>
+    <a href="#download">Downloading a version</a>
+    <a href="#bulk">Bulk set-up</a>
+    <p>Reference</p>
+    <a href="#reference">Settings and permissions</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#faq">Questions</a>
+    <a href="#support">Support</a>
+  </aside>
+
+  <main>
+    <section id="why">
+      <h2>Why use it?</h2>
+      <p class="section-lead">Moodle tells you what a course looks like now. It doesn't tell you what it looked like last term, who changed the pass mark, or what was in the paragraph somebody deleted.</p>
+      <p>Version control for Moodle fills that gap. It's built for organisations where course content matters: compliance and regulated training, quality assurance and audit, and teams of teachers or learning designers working on the same courses.</p>
+      <div class="features">
+        <div class="feature">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>A complete audit trail</h3>
+          <p>Every version is recorded with the date, the person who made the change and a description of why.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v18M16 3v18M3 8h5M16 16h5"/></svg></div>
+          <h3>Line-by-line changes</h3>
+          <p>See precisely what changed between two versions, down to a single word or setting.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3>No more clashes</h3>
+          <p>Optionally freeze a course or activity for other editors until the person changing it has committed their work.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>
+          <h3>Recover old versions</h3>
+          <p>Download any version as a Moodle backup file.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div>
+          <h3>Manual or automatic</h3>
+          <p>Let teachers describe each change themselves, or record changes automatically as they happen or every night.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div>
+          <h3>No learner data</h3>
+          <p>Only course content and settings are recorded. Learners, their work and the logs are never included.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <p>When a course or activity is tracked, the plugin takes a Moodle backup of it each time a change is committed. Backups are anonymised and leave out users and logs, so they contain only the content and settings.</p>
+      <p>The backup is unpacked into a <a href="https://git-scm.com/">Git</a> repository kept in Moodle's data directory, one repository for each tracked course or activity. Git stores each version efficiently and works out exactly what changed between any two versions. You never need to use Git yourself: everything is done from within Moodle.</p>
+      <p>Commits are carried out in the background by Moodle's cron, so editors aren't kept waiting while a backup is taken.</p>
+    </section>
+
+    <section id="install">
+      <h2>Requirements and installation</h2>
+      <h3>Requirements</h3>
+      <ul>
+        <li>Moodle 4.5 to 5.1, on any PHP version your Moodle release supports. Each release is tested on PHP 8.3 and 8.4.</li>
+        <li>PostgreSQL, MySQL or MariaDB.</li>
+        <li>The <code>git</code> command line tool, installed on every web server and every server that runs cron.</li>
+        <li>Moodle's cron running regularly, as on any production site.</li>
+        <li>To use freezing: <strong>Enable context freezing</strong> turned on under <em>Site administration › Development › Experimental settings</em>.</li>
+      </ul>
+      <h3>Installation</h3>
+      <ol class="steps">
+        <li>Install Git on your servers, for example <code>sudo apt install git</code> on Debian or Ubuntu.</li>
+        <li>Install the plugin from <em>Site administration › Plugins › Install plugins</em>, or unzip it into <code>local/versioncontrol</code> in your Moodle folder.</li>
+        <li>Log in as an administrator and follow the prompts to complete the upgrade.</li>
+        <li>Choose the defaults for new courses and activities (see below), and turn on tracking for the courses and activities you already have.</li>
+      </ol>
+      <p>To install from Git:</p>
+<pre><code>cd /path/to/moodle
+git clone https://github.com/Open-Source-Learning/moodle-local_versioncontrol.git local/versioncontrol
+php admin/cli/upgrade.php</code></pre>
+    </section>
+
+    <section id="site-defaults">
+      <h2>Site defaults</h2>
+      <p>Administrators choose how new courses and new activities are tracked, under <em>Site administration › Plugins › Local plugins › Version control › Settings</em>.</p>
+      <p>There's one setting for new courses and one for each type of activity installed on your site. For example, you might track every new quiz and assignment automatically and leave labels untracked. Teachers can still change the setting for an individual course or activity.</p>
+      <figure class="shot narrow">
+        <a class="frame" href="images/admin-settings.png"><img src="images/admin-settings.png" alt="The Version control settings page, with a default tracking type for new courses and for each activity type" width="1802" height="1046" loading="lazy"></a>
+        <figcaption>Default tracking for new courses and for each type of activity. Only a few activity types are shown here.</figcaption>
+      </figure>
+    </section>
+
+    <section id="course">
+      <h2>Tracking a course</h2>
+      <p>To track a whole course, including its settings, sections and all of its activities, open the course and choose <em>More › Version control</em>.</p>
+      <p>Choose a <strong>Tracking type</strong> and save. If you choose <strong>Manual</strong> and freezing is available, you can also choose <strong>Freeze while changes are pending</strong> (see <a href="#freeze">Preventing clashes</a>).</p>
+      <figure class="shot narrow">
+        <a class="frame" href="images/course-settings.png"><img src="images/course-settings.png" alt="The Version control page for a course, with the Tracking type set to Manual" width="1862" height="312" loading="lazy"></a>
+        <figcaption>Turning on version control for a course.</figcaption>
+      </figure>
+    </section>
+
+    <section id="activity">
+      <h2>Tracking an activity</h2>
+      <p>You can also track a single activity. This is useful when an activity, such as a final assessment, needs closer control than the rest of the course.</p>
+      <p>Set the tracking in the <strong>Version control</strong> section of the activity's settings, or from the <strong>Version control</strong> tab on the activity page.</p>
+      <figure class="shot narrow">
+        <a class="frame" href="images/activity-settings.png"><img src="images/activity-settings.png" alt="The Version control section of an activity's settings, with a Tracking type field and a Freeze while changes are pending checkbox" width="1600" height="322" loading="lazy"></a>
+        <figcaption>The Version control section of an activity's settings.</figcaption>
+      </figure>
+    </section>
+
+    <section id="tracking-types">
+      <h2>Choosing a tracking type</h2>
+      <table>
+        <thead><tr><th>Tracking type</th><th>When a version is recorded</th><th>Best for</th></tr></thead>
+        <tbody>
+          <tr><td>None</td><td>Never.</td><td>Content that doesn't need a history.</td></tr>
+          <tr><td>Manual</td><td>When an editor commits their changes and describes them. Until then, editors see a reminder that they have uncommitted changes.</td><td>Content where the reason for each change matters, such as compliance training and assessments. This is the only type that supports freezing.</td></tr>
+          <tr><td>Automatic</td><td>Shortly after every change, by cron. The description lists the changes Moodle logged.</td><td>A complete history with no extra work for editors.</td></tr>
+          <tr><td>Automatic every midnight</td><td>Once a night, if anything changed that day, combining all of the day's changes into one version.</td><td>Busy courses where a version per change would be too much detail.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="walkthrough">
+      <h2>Walkthrough</h2>
+      <p class="section-lead">This walkthrough follows two teachers, Priya and Tom, who look after a <em>Fire Safety Induction</em> course. Its <em>Evacuation procedure</em> page is tracked manually, with freezing turned on.</p>
+
+      <div class="usecase" id="commit">
+        <span class="tag">Use case</span>
+        <h3>Making and committing a change</h3>
+        <p>Priya moves the assembly point to a different car park and updates the page. Because the page is tracked manually, Moodle reminds her that she has made changes that haven't been committed yet.</p>
+        <figure class="shot">
+          <a class="frame" href="images/pending-changes.png"><img src="images/pending-changes.png" alt="An activity page with the warning: You have made changes to this activity which have not been committed to version control, with a Commit to version control link" width="2592" height="1832" loading="lazy"></a>
+          <figcaption>The reminder stays on the page until the changes are committed.</figcaption>
+        </figure>
+        <p>She follows <strong>Commit to version control</strong> and describes what she changed and why. Good descriptions make the history much more useful later, for example "Moved the assembly point to car park B" rather than "Updated page".</p>
+        <figure class="shot narrow">
+          <a class="frame" href="images/commit-form.png"><img src="images/commit-form.png" alt="The commit form, with the message Moved the assembly point to car park B" width="1862" height="538" loading="lazy"></a>
+          <figcaption>Describing a change when committing it.</figcaption>
+        </figure>
+        <p>She can make several changes and commit them together, and she can commit at any time from the <strong>Commit to version control</strong> tab.</p>
+      </div>
+
+      <div class="usecase" id="freeze">
+        <span class="tag">Use case</span>
+        <h3>Preventing clashes between editors</h3>
+        <p>While Priya's change is waiting to be committed, Tom opens the same page. Because freezing is turned on, the page is read-only for him, and Moodle tells him whose changes he's waiting for. This stops him making changes that would be mixed up with Priya's unfinished work.</p>
+        <figure class="shot">
+          <a class="frame" href="images/frozen.png"><img src="images/frozen.png" alt="The page as seen by another teacher, with the message: This is read-only until the changes made by Priya Shah have been committed to version control" width="2592" height="1832" loading="lazy"></a>
+          <figcaption>Tom sees the page read-only until Priya commits.</figcaption>
+        </figure>
+        <p>As soon as Priya commits, the page becomes editable for everyone again.</p>
+        <div class="note">
+          <p><strong>Learners are never affected.</strong> Freezing only applies to editors. Learners and anyone else with a gradeable role can carry on submitting work, posting and taking quizzes as normal.</p>
+          <p>Freezing uses Moodle's context freezing, so it must be enabled on the site, and it is only available with manual tracking.</p>
+        </div>
+      </div>
+
+      <div class="usecase" id="history">
+        <span class="tag">Use case</span>
+        <h3>Reviewing the history</h3>
+        <p>The <strong>Version control</strong> page lists every version, with the time, the description and the person who made it. Each version has three actions: <strong>Download</strong>, <strong>View commit</strong> and <strong>Compare to current version</strong>.</p>
+        <figure class="shot">
+          <a class="frame" href="images/history.png"><img src="images/history.png" alt="The Version control page listing three versions with their times, descriptions, authors and actions" width="1862" height="812" loading="lazy"></a>
+          <figcaption>The history of the Evacuation procedure page.</figcaption>
+        </figure>
+      </div>
+
+      <div class="usecase" id="view-change">
+        <span class="tag">Use case</span>
+        <h3>Seeing exactly what changed</h3>
+        <p>Choose <strong>View commit</strong> to see what one version changed compared with the one before it. The files and settings that changed are listed first, followed by the changes themselves, with added, removed and changed lines highlighted. The key at the top explains the colours.</p>
+        <figure class="shot">
+          <a class="frame" href="images/view-change.png"><img src="images/view-change.png" alt="The changes made by one commit, with the page content and settings that changed highlighted" width="1862" height="1194" loading="lazy"></a>
+          <figcaption>The change Priya committed: the new assembly point, along with the settings Moodle updated when she saved.</figcaption>
+        </figure>
+        <p>Changes are shown as they're stored in Moodle backups, so you see both the content and any settings that changed with it.</p>
+      </div>
+
+      <div class="usecase" id="compare">
+        <span class="tag">Use case</span>
+        <h3>Comparing an old version with today's</h3>
+        <p>Choose <strong>Compare to current version</strong> to see everything that has changed since that version, however many versions ago it was. This is ideal for answering questions such as "what's different since this course was last approved?"</p>
+        <figure class="shot">
+          <a class="frame" href="images/compare-to-current.png"><img src="images/compare-to-current.png" alt="A comparison between the first version of the page and the current version" width="1862" height="1284" loading="lazy"></a>
+          <figcaption>Everything that has changed since the first version, including the new name and the added roll call step.</figcaption>
+        </figure>
+      </div>
+
+      <div class="usecase" id="download">
+        <span class="tag">Use case</span>
+        <h3>Downloading a version</h3>
+        <p>Choose <strong>Download</strong> to get any version as a Moodle backup file (<code>.mbz</code>). You can keep it as a record, for example for an audit, or restore it to recover content as it was at that point.</p>
+      </div>
+
+      <div class="usecase" id="automatic">
+        <span class="tag">Use case</span>
+        <h3>Recording changes automatically</h3>
+        <p>With <strong>Automatic</strong> tracking, editors don't need to do anything. Each change is recorded shortly afterwards by cron, and the description is filled in from the changes Moodle logged. With <strong>Automatic every midnight</strong>, a day's changes are combined into a single version overnight.</p>
+        <p>Both appear in the history in the same way as manual commits, and can be viewed, compared and downloaded in the same way.</p>
+      </div>
+
+      <div class="usecase" id="bulk">
+        <span class="tag">Use case</span>
+        <h3>Turning on tracking for existing activities</h3>
+        <p>The site defaults only apply to new courses and activities. To turn on tracking for every existing activity of a type, run the command line script as the web server user:</p>
+<pre><code>sudo -u www-data php local/versioncontrol/cli/bulkoperations.php --activitytype=quiz --trackingtype=manual</code></pre>
+        <table>
+          <thead><tr><th>Option</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>--activitytype</code>, <code>-a</code></td><td>The activity type, as its plugin name, for example <code>quiz</code>, <code>assign</code>, <code>page</code> or <code>book</code>.</td></tr>
+            <tr><td><code>--trackingtype</code>, <code>-t</code></td><td><code>none</code>, <code>manual</code>, <code>auto</code> or <code>autonightly</code>.</td></tr>
+            <tr><td><code>--overridecurrent</code>, <code>-o</code></td><td>Also change activities that already have a tracking type. Without this, they're left as they are.</td></tr>
+          </tbody>
+        </table>
+        <p>The script records the current state of each activity as its first version.</p>
+      </div>
+    </section>
+
+    <section id="reference">
+      <h2>Settings and permissions</h2>
+      <h3>Site settings</h3>
+      <table>
+        <thead><tr><th>Setting</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Default version control setting for new courses</td><td>The tracking type given to each new course.</td></tr>
+          <tr><td>Default version control setting for new activities</td><td>One setting for each activity type, giving the tracking type for each new activity of that type.</td></tr>
+        </tbody>
+      </table>
+      <h3>Course and activity settings</h3>
+      <table>
+        <thead><tr><th>Setting</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Tracking type</td><td>None, Manual, Automatic or Automatic every midnight. See <a href="#tracking-types">Choosing a tracking type</a>.</td></tr>
+          <tr><td>Freeze while changes are pending</td><td>With manual tracking, makes the course or activity read-only for other editors while one person's changes are waiting to be committed. Only shown when context freezing is enabled on the site.</td></tr>
+        </tbody>
+      </table>
+      <h3>Permissions</h3>
+      <table>
+        <thead><tr><th>Capability</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>local/versioncontrol:manage</code></td><td>Change the tracking settings, commit changes and view, compare and download versions. Given to editing teachers and managers by default.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy</h2>
+      <p>The versions themselves contain no personal data: backups are anonymised and leave out users, their work and the logs.</p>
+      <p>The plugin does record which user made each commit and the commit's description, and which user's changes are waiting to be committed. It supports Moodle's privacy API, so this data is included in data exports. When a user's data is deleted, they are removed from the history, but the versions themselves are kept so the course's history stays intact.</p>
+      <p>The Git repositories record commits under Moodle's no-reply user rather than the real author, so deleting a user's data never requires the history to be rewritten.</p>
+    </section>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <details>
+        <summary>Does it work with quizzes and question banks?</summary>
+        <p>Yes. Changes to the questions used by a tracked quiz are detected as well as changes to the quiz itself.</p>
+      </details>
+      <details>
+        <summary>How much disk space does it use?</summary>
+        <p>Git only stores what changes between versions, and compresses it, so each new version usually takes up little space. Files such as videos and PDFs are included in backups, so courses with large files that change often will use more. Repositories are kept in <code>local_versioncontrol</code> in Moodle's data directory.</p>
+      </details>
+      <details>
+        <summary>Will it slow Moodle down for editors?</summary>
+        <p>No. Backups are taken in the background by cron, not while the editor waits.</p>
+      </details>
+      <details>
+        <summary>Can I restore a version directly over the current course?</summary>
+        <p>Not from within the plugin. Download the version and restore it with Moodle's standard restore. A version of an activity is restored as a copy alongside the current one, and a version of a course can be restored into a new course, so you can compare them or copy content back.</p>
+      </details>
+      <details>
+        <summary>Should I track courses or activities?</summary>
+        <p>Track a course when you want a history of the course as a whole, including its sections and settings. Track individual activities when only a few need close control, or when different activities need different tracking types.</p>
+      </details>
+      <details>
+        <summary>Do I need to know Git?</summary>
+        <p>No. Git only needs to be installed on the server. Everything is done from within Moodle.</p>
+      </details>
+    </section>
+
+    <section id="support">
+      <h2>Support</h2>
+      <p>Please report bugs and suggest improvements in the <a href="https://github.com/Open-Source-Learning/moodle-local_versioncontrol/issues">issue tracker on GitHub</a>.</p>
+      <p>The plugin is written and maintained by Andrew Hancox at <a href="https://opensourcelearning.co.uk">Open Source Learning</a>, who also offer installation, support and custom development.</p>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="inner">
+    <span>Version control for Moodle · © Open Source Learning · Licensed under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL v3</a></span>
+    <span>Moodle™ is a registered trademark of Moodle Pty Ltd. This plugin is not affiliated with Moodle Pty Ltd.</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged screenshot"><img alt=""></div>
+
+<script>
+  // Open screenshots in a lightbox rather than a new page.
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImage = lightbox.querySelector('img');
+  document.querySelectorAll('.shot .frame').forEach(link => link.addEventListener('click', e => {
+    e.preventDefault();
+    lightboxImage.src = link.href;
+    lightboxImage.alt = link.querySelector('img').alt;
+    lightbox.classList.add('open');
+  }));
+  lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+  document.addEventListener('keydown', e => e.key === 'Escape' && lightbox.classList.remove('open'));
+
+  // Highlight the section being read in the contents.
+  const links = [...document.querySelectorAll('.toc a')];
+  const observer = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting).forEach(e => {
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    });
+  }, {rootMargin: '-90px 0px -70% 0px'});
+  links.forEach(l => { const t = document.querySelector(l.getAttribute('href')); t && observer.observe(t); });
+</script>
+</body>
+</html>
