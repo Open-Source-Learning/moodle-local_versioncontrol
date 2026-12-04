@@ -88,7 +88,8 @@ class commits_table extends table_sql {
      * @return string
      */
     public function col_message($commit) {
-        return text_to_html($commit->message);
+        // FORMAT_PLAIN escapes any HTML and keeps the line breaks.
+        return format_text($commit->message, FORMAT_PLAIN);
     }
 
     /**
