@@ -171,6 +171,19 @@ class repo extends persistent {
     }
 
     /**
+     * Make sure a value is a full git object id before it is passed to git.
+     *
+     * Shell escaping alone does not stop a value starting with "-" being read as a git option.
+     *
+     * @param string $githash
+     */
+    protected static function require_valid_githash(string $githash): void {
+        if (!preg_match('/^[0-9a-f]{40}([0-9a-f]{24})?$/', $githash)) {
+            throw new \coding_exception('Invalid git hash');
+        }
+    }
+
+    /**
      * Whether context freezing is enabled on the site, which context locking relies on.
      *
      * @return bool
@@ -442,6 +455,8 @@ class repo extends persistent {
         require_once($CFG->dirroot . '/local/versioncontrol/lib/IGit.php');
         require_once($CFG->dirroot . '/local/versioncontrol/lib/GitRepository.php');
 
+        self::require_valid_githash($commit->get('githash'));
+
         $repo = new GitRepository($this->getrepodirectory());
         return $repo->archive($commit->get('githash'), $tempfile);
     }
@@ -475,9 +490,13 @@ class repo extends persistent {
         }
 
         $githash = $commit->get('githash');
+        self::require_valid_githash($githash);
+        if ($compareto !== 'HEAD') {
+            self::require_valid_githash($compareto);
+        }
 
         $repo = new GitRepository($this->getrepodirectory());
-        $changeset = $repo->getDiff($compareto, $githash, '');
+        $changeset = $repo->getDiff($compareto, $githash);
         $changeset = html_entity_decode(implode("\n", $changeset));
 
         return $changeset;

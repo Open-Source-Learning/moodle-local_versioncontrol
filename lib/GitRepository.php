@@ -98,8 +98,9 @@ class GitRepository implements IGit {
      * @return string[]|NULL  NULL => no tags
      * @throws GitException
      */
-    public function getDiff($initial, $final, $args) {
-        return $this->extractFromCommand("git diff --minimal $initial $final $args", 'trim');
+    public function getDiff($initial, $final, array $args = []) {
+        $cmd = self::processCommand(['git diff --minimal', $args, $initial, $final]);
+        return $this->extractFromCommand($cmd, 'trim');
     }
 
     /**
@@ -393,7 +394,7 @@ class GitRepository implements IGit {
                 ->run('git update-index -q --refresh')
                 ->end();
 
-        $output = $this->extractFromCommand('git status --porcelain ' . $file);
+        $output = $this->extractFromCommand(self::processCommand(['git status --porcelain --', $file]));
 
         return explode(' ', trim($output[0]))[0];
     }
@@ -504,7 +505,7 @@ class GitRepository implements IGit {
 
     public function archive($commit, $tempfile) {
         $this->begin()
-                ->run("git archive --format=tar.gz > $tempfile", $commit)
+                ->run('git archive', ['--format' => 'tar.gz', '--output' => $tempfile], $commit)
                 ->end();
         return implode("\n", $this->lastrunoutput);
     }
