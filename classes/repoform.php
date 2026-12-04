@@ -44,11 +44,17 @@ class repoform extends persistent {
     public function definition() {
         $mform = $this->_form;
 
+        // These identify the repo the page was opened for. They are constants so that a
+        // tampered submission cannot point the repo at a different context.
+        $persistent = $this->get_persistent();
+
         $mform->addElement('hidden', 'instancetype');
         $mform->setType('instancetype', PARAM_INT);
+        $mform->setConstant('instancetype', $persistent->get('instancetype'));
 
         $mform->addElement('hidden', 'instanceid');
         $mform->setType('instanceid', PARAM_INT);
+        $mform->setConstant('instanceid', $persistent->get('instanceid'));
 
         $mform->addElement(
             'select',
@@ -78,7 +84,14 @@ class repoform extends persistent {
         }
 
         $persistent = $this->get_persistent();
+
+        // Never take the repo's identity from the submission, whatever the form returned.
+        $datacleaned->id = $persistent->get('id');
+        $datacleaned->instanceid = $persistent->get('instanceid');
+        $datacleaned->instancetype = $persistent->get('instancetype');
+
         if (empty($persistent->get('id'))) {
+            unset($datacleaned->id);
             $persistent = new repo();
             $persistent->from_record($datacleaned);
             $persistent->set('pendinglogmessages', get_string('initialcommit', 'local_versioncontrol'));
