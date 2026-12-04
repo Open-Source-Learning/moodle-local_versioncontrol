@@ -140,7 +140,7 @@ class behat_local_versioncontrol extends behat_base {
     /**
      * Save a screenshot of one element of the page for the documentation.
      *
-     * @Given /^I save a documentation screenshot "(?P<name_string>[^"]*)" of "(?P<element_string>(?:[^"]|\\")*)" "(?P<selector_string>[^"]*)"$/
+     * @Given /^I save a documentation screenshot "(?P<name>[^"]*)" of "(?P<element>(?:[^"]|\\")*)" "(?P<selectortype>[^"]*)"$/
      * @param string $name The file name, without extension.
      * @param string $element The element locator.
      * @param string $selectortype The selector type.
