@@ -1,0 +1,25 @@
+# camp listing manifest: descriptive content for the plugin's page.
+# camp ingests this file at each tagged release.
+# Schema: https://camp-registry.org/schema/listing.schema.json
+name: Version control
+summary: Keep a Git-backed history of every course and activity, compare versions and stop editors overwriting each other's work.
+description: |
+  Keep a full history of every course and activity. See exactly what changed,
+  who changed it and why, compare any version with the current one, download
+  old versions, and stop colleagues overwriting each other's unfinished work.
+
+  - Manual or automatic commits, with a message describing each change
+  - Compare any version with the current one, or download it
+  - Freeze a course or activity while changes are pending
+  - Track new courses and activities by default, by type
+
+  Requires the `git` command line tool on every web and cron server.
+labels:
+  - commercial-support-available
+category: administration
+screenshots:
+  - path: .camp/screenshots/history.png
+    caption: The version history of a course
+links:
+  docs: https://open-source-learning.github.io/moodle-local_versioncontrol/
+  issues: https://github.com/Open-Source-Learning/moodle-local_versioncontrol/issues
