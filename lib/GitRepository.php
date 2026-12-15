@@ -421,7 +421,7 @@ class GitRepository implements IGit {
         }
 
         return $this->begin()
-                ->run("git pull $remote", $params)
+                ->run('git pull', $remote, $params)
                 ->end();
     }
 
@@ -439,7 +439,7 @@ class GitRepository implements IGit {
         }
 
         return $this->begin()
-                ->run("git push $remote", $params)
+                ->run('git push', $remote, $params)
                 ->end();
     }
 
@@ -457,7 +457,7 @@ class GitRepository implements IGit {
         }
 
         return $this->begin()
-                ->run("git fetch $remote", $params)
+                ->run('git fetch', $remote, $params)
                 ->end();
     }
 
@@ -852,7 +852,7 @@ class GitRepository implements IGit {
      */
     public function getCommitMessage($commit, $oneline = false) {
         $this->begin();
-        exec('git log -1 --format=' . ($oneline ? '%s' : '%B') . ' ' . $commit . ' 2>&1', $message);
+        exec(self::processCommand(['git log -1', ['--format' => $oneline ? '%s' : '%B'], $commit]) . ' 2>&1', $message);
         $this->end();
         return implode(PHP_EOL, $message);
     }
@@ -868,7 +868,7 @@ class GitRepository implements IGit {
      */
     public function getCommitDate($commit = '', $dateFormat = 'iso-strict') {
         $this->begin();
-        $lastLine = exec('git log -1 ' . $commit . ' --pretty="format:%cd" --date=' . $dateFormat);
+        $lastLine = exec(self::processCommand(['git log -1', $commit === '' ? null : $commit, ['--pretty=format:%cd', '--date=' . $dateFormat]]));
         $this->end();
 
         try {
@@ -888,7 +888,7 @@ class GitRepository implements IGit {
      */
     public function getCommitAuthor($commit = '') {
         $this->begin();
-        $lastLine = exec('git log -1 ' . $commit . ' --format="%ae"');
+        $lastLine = exec(self::processCommand(['git log -1', $commit === '' ? null : $commit, ['--format=%ae']]));
         $this->end();
 
         return $lastLine;
@@ -907,7 +907,7 @@ class GitRepository implements IGit {
         $subject = $this->getCommitMessage($commit, true);
 
         $this->begin();
-        exec('git show --raw ' . $commit . ' 2>&1', $output);
+        exec(self::processCommand(['git show --raw', $commit]) . ' 2>&1', $output);
         $this->end();
         $data = array(
                 'commit'    => $commit,
