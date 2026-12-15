@@ -63,6 +63,32 @@ class lib {
     }
 
     /**
+     * The capabilities needed to download a backup of the course or activity in a context.
+     *
+     * The archive is built by the admin, so it is gated on the same capabilities core requires
+     * to make and download a backup.
+     *
+     * @param \context $context A course or module context.
+     * @return string[]
+     */
+    public static function download_capabilities(\context $context): array {
+        if ($context->contextlevel == CONTEXT_MODULE) {
+            return ['moodle/backup:backupactivity', 'moodle/backup:downloadfile'];
+        }
+        return ['moodle/backup:backupcourse', 'moodle/backup:downloadfile'];
+    }
+
+    /**
+     * Whether the current user can download a backup of the course or activity in a context.
+     *
+     * @param \context $context A course or module context.
+     * @return bool
+     */
+    public static function can_download(\context $context): bool {
+        return has_all_capabilities(self::download_capabilities($context), $context);
+    }
+
+    /**
      * Call an AMD module without triggering the developer debugging warning about large parameters.
      *
      * @param string $fullmodule The AMD module name.

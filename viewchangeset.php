@@ -63,6 +63,7 @@ $PAGE->set_title($title);
 $PAGE->set_heading($title);
 
 if (optional_param('download', false, PARAM_BOOL)) {
+    require_all_capabilities(\local_versioncontrol\lib::download_capabilities($context), $context);
     $tempdir = make_request_directory();
     $tempfile = $tempdir . '/plugin.zip';
     $repo->archive($commit, $tempfile);

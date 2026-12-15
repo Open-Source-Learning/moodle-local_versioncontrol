@@ -85,7 +85,8 @@ if ($form->handlepostback() || $form->is_cancelled()) {
 if ($repo->get('id')) {
     $table = new commits_table(
         ['repoid' => $repo->get('id')],
-        optional_param('tsort', 'id', PARAM_ALPHA)
+        optional_param('tsort', 'id', PARAM_ALPHA),
+        $context
     );
     $table->define_baseurl($url);
 }
