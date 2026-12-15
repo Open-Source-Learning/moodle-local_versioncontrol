@@ -36,7 +36,7 @@ $repo = new repo($repoid);
 
 $instancetype = $repo->get('instancetype');
 
-$context = context::instance_by_id($repo->get('instanceid'));
+$context = $repo->get_matching_context();
 
 require_login();
 require_capability('local/versioncontrol:manage', $context);

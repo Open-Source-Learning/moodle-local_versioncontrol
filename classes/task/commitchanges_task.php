@@ -47,6 +47,11 @@ class commitchanges_task extends adhoc_task {
             return;
         }
 
+        if (!$repo->matches_context()) {
+            mtrace('Skipping repo ' . $repo->get('id') . ' as its instance type does not match its context.');
+            return;
+        }
+
         $repo->commitchanges($data->userid, $data->committime, $data->commitmessage);
     }
 }

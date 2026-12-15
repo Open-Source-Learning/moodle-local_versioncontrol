@@ -36,7 +36,7 @@ $comparetohead = optional_param('comparetohead', false, PARAM_BOOL);
 $commit = new commit($commitid);
 $repo = new repo($commit->get('repoid'));
 
-$context = context::instance_by_id($repo->get('instanceid'));
+$context = $repo->get_matching_context();
 
 require_login();
 require_capability('local/versioncontrol:manage', $context);

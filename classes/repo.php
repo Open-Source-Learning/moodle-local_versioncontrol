@@ -171,6 +171,31 @@ class repo extends persistent {
     }
 
     /**
+     * Whether the repo's context still exists and matches its instance type.
+     *
+     * Repos saved before the instance type was validated may point at a context of the wrong level,
+     * which would back up an unrelated course or activity, so they must not be used.
+     *
+     * @return bool
+     */
+    public function matches_context(): bool {
+        $context = context::instance_by_id($this->get('instanceid'), IGNORE_MISSING);
+        return $context && self::instancetype_for_context($context) === (int) $this->get('instancetype');
+    }
+
+    /**
+     * Get the repo's context, throwing if it does not exist or does not match the instance type.
+     *
+     * @return context
+     */
+    public function get_matching_context(): context {
+        if (!$this->matches_context()) {
+            throw new \moodle_exception('invalidinstance', 'local_versioncontrol');
+        }
+        return context::instance_by_id($this->get('instanceid'));
+    }
+
+    /**
      * Make sure a value is a full git object id before it is passed to git.
      *
      * Shell escaping alone does not stop a value starting with "-" being read as a git option.
@@ -330,7 +355,7 @@ class repo extends persistent {
 
         $tempfilename = 'backup' . '_' . $timecreated . '_' . $contextid . '_' . random_string(5);
 
-        $context = context::instance_by_id($contextid);
+        $context = $this->get_matching_context();
 
         $bc = new backup_controller(
             $backuptype,
