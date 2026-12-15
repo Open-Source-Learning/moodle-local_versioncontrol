@@ -119,5 +119,32 @@ function xmldb_local_versioncontrol_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026111101, 'local', 'versioncontrol');
     }
 
+    if ($oldversion < 2026121500) {
+        // Only one repo may track a context. Merge any duplicates into the oldest, which shares
+        // the same git directory, then enforce it with a unique index.
+        $duplicates = $DB->get_records_sql(
+            'SELECT MIN(id) AS keepid, instancetype, instanceid
+               FROM {local_versioncontrol_repo}
+           GROUP BY instancetype, instanceid
+             HAVING COUNT(id) > 1'
+        );
+        foreach ($duplicates as $duplicate) {
+            $select = 'instancetype = :instancetype AND instanceid = :instanceid AND id <> :keepid';
+            $params = (array) $duplicate;
+            $extraids = $DB->get_fieldset_select('local_versioncontrol_repo', 'id', $select, $params);
+            [$insql, $inparams] = $DB->get_in_or_equal($extraids, SQL_PARAMS_NAMED);
+            $DB->set_field_select('local_versioncontrol_commit', 'repoid', $duplicate->keepid, "repoid $insql", $inparams);
+            $DB->delete_records_select('local_versioncontrol_repo', "id $insql", $inparams);
+        }
+
+        $table = new xmldb_table('local_versioncontrol_repo');
+        $index = new xmldb_index('instance', XMLDB_INDEX_UNIQUE, ['instancetype', 'instanceid']);
+        if (!$dbman->index_exists($table, $index)) {
+            $dbman->add_index($table, $index);
+        }
+
+        upgrade_plugin_savepoint(true, 2026121500, 'local', 'versioncontrol');
+    }
+
     return true;
 }

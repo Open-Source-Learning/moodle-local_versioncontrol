@@ -32,6 +32,9 @@
             <KEYS>
                 <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
             </KEYS>
+            <INDEXES>
+                <INDEX NAME="instance" UNIQUE="true" FIELDS="instancetype, instanceid"/>
+            </INDEXES>
         </TABLE>
     </TABLES>
 </XMLDB>
