@@ -45,14 +45,20 @@ class commits_table extends table_sql {
     /** @var array Filter parameters for the table. */
     private mixed $filterparams;
 
+    /** @var bool Whether the current user can download backups from the table. */
+    private bool $candownload;
+
     /**
      * Constructor.
      *
      * @param array $filterparams Filter parameters, must include repoid.
      * @param string $sortcolumn The default sort column.
+     * @param \context|null $context The repo's context, used to decide whether backups can be downloaded.
      */
-    public function __construct($filterparams, $sortcolumn) {
+    public function __construct($filterparams, $sortcolumn, ?\context $context = null) {
         parent::__construct('managecommits_table');
+
+        $this->candownload = $context && lib::can_download($context);
 
         $this->filterparams = $filterparams;
 
@@ -116,9 +122,11 @@ class commits_table extends table_sql {
         global $OUTPUT;
 
         $out = '';
-        $icon = $OUTPUT->pix_icon('t/download', get_string('download', 'local_versioncontrol'));
-        $url = new moodle_url('/local/versioncontrol/viewchangeset.php', ['commitid' => $commit->id, 'download' => true]);
-        $out .= $OUTPUT->action_link($url, $icon);
+        if ($this->candownload) {
+            $icon = $OUTPUT->pix_icon('t/download', get_string('download', 'local_versioncontrol'));
+            $url = new moodle_url('/local/versioncontrol/viewchangeset.php', ['commitid' => $commit->id, 'download' => true]);
+            $out .= $OUTPUT->action_link($url, $icon);
+        }
 
         $icon = $OUTPUT->pix_icon('t/viewdetails', get_string('viewdetails', 'local_versioncontrol'));
         $url = new moodle_url('/local/versioncontrol/viewchangeset.php', ['commitid' => $commit->id]);
